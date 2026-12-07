@@ -1,12 +1,9 @@
 # GERADO AUTOMATICAMENTE por ferramentas/gerar-ingles.py. Não edite aqui: mude o texto original ou o campo em inglês.
 descricao: Grupo de pesquisa em tradução e acessibilidade do Instituto de Letras da UFBA.
-formulario_url: ''
+formulario_url: https://formspree.io/f/mbgyloba
 redes:
-  youtube: ''
   instagram: https://www.instagram.com/tracegrupo/
 contato:
-  email: ''
-  endereco: ''
   assuntos:
   - Question
   - Suggestion
@@ -19,4 +16,3 @@ rodape:
   projetos_titulo: Projects
   acesso_titulo: Quick access
   apoio_titulo: Support
-seletor_idioma: true
