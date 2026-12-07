@@ -1,4 +1,4 @@
-# Prepara automaticamente as imagens enviadas para a pasta imagens-novas/ (por exemplo, pelo Pages CMS)
+# Prepara automaticamente as imagens enviadas para a pasta imagens/ (por exemplo, pelo Pages CMS)
 # e atualiza a versão em inglês do site (ferramentas/gerar-ingles.py).
 name: Preparar imagens novas
 
@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "imagens-novas/**"
+      - "imagens/**"
       - "_projetos/**"
       - "_producoes/**"
       - "_noticias/**"
