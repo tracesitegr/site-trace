@@ -10,6 +10,7 @@
   categoria: membros
   funcao: Member
   areas: '---'
+  foto: /imagens/membros/exemplo-2.webp
 - nome: Consultoria exemplo
   categoria: consultoria
   funcao: Consultant
