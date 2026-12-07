@@ -1,47 +1,45 @@
 grupo/exemplo-1: &id001
   h: 480
   w: 480
-  ws:
-  - 240
-  - 480
+  ws: [240, 480]
 grupo/exemplo-2: &id002
   h: 480
   w: 480
-  ws:
-  - 240
-  - 480
+  ws: [240, 480]
 grupo/exemplo-3: &id003
   h: 480
   w: 480
-  ws:
-  - 240
-  - 480
+  ws: [240, 480]
 grupo/quem-somos:
   h: 618
   w: 809
-  ws:
-  - 480
-  - 809
+  ws: [480, 809]
 membros/exemplo-1: *id001
 membros/exemplo-2: *id002
 membros/exemplo-3: *id003
 noticias/exemplo-aviso:
   h: 500
   w: 1560
-  ws:
-  - 780
-  - 1560
+  ws: [780, 1560]
+projetos/capas/exemplo-capa:
+  h: 591
+  w: 1440
+  ws: [480, 960, 1440]
+projetos/equipe/exemplo-pessoa:
+  h: 480
+  w: 480
+  ws: [480]
+projetos/galerias/exemplo-galeria:
+  h: 591
+  w: 1440
+  ws: [480, 960, 1440]
 projetos/projeto-exemplo/capa/exemplo-capa: &id004
   h: 591
   w: 1440
-  ws:
-  - 720
-  - 1440
+  ws: [720, 1440]
 projetos/projeto-exemplo/equipe/exemplo-pessoa: *id001
 projetos/projeto-exemplo/galeria/exemplo-galeria: *id004
 site/trace-logo:
   h: 183
   w: 460
-  ws:
-  - 240
-  - 460
+  ws: [240, 460]
