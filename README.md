@@ -116,11 +116,11 @@ Os textos de cada página estão em `_data/textos/` (um arquivo por página). R�
    - `noticias`: carrossel da inicial e páginas de notícias;
    - `grupo`: Quem somos, galeria do grupo e logos de apoio.
    Dá para criar subpastas (ícone de pasta com "+"): elas entram no nome da imagem.
-2. Volte ao formulário e, no campo da imagem, escreva `/imagens/pasta/nome-do-arquivo.jpg` (a descrição do campo mostra a pasta e o modelo certos). Clique em **Save**.
-3. Espere de 1 a 2 minutos. Um processo automático (aba **Actions**, "Preparar imagens novas") gera os tamanhos para o site e troca o caminho no campo pelo nome pronto.
+2. Espere de 1 a 2 minutos: um processo automático (aba **Actions**, "Preparar imagens novas") gera os tamanhos para o site.
+3. Volte ao formulário, clique no campo da imagem e **escolha a foto na lista** (o seletor mostra as imagens das pastas acima; também dá para enviar uma foto nova direto por ali). Clique em **Save**.
 4. Recarregue o site. Se a imagem não apareceu, veja se a aba Actions está com ✓ verde.
 
-Os campos de imagem são de texto de propósito: assim o painel aceita as imagens que já estavam no site (como `placeholders/a`) e não trava o salvamento.
+O campo guarda o caminho do original (por exemplo `/imagens/membros/maria.jpg`) e o site faz a ligação com a imagem pronta sozinho (tabela `_data/origem_imagens.yml`, gerada automaticamente: não edite).
 
 Dicas: fotos de pessoas funcionam melhor na vertical (4 por 5). Use nomes simples; acentos e espaços se ajustam sozinhos. Escreva sempre o texto alternativo (`alt`) descrevendo a imagem para quem não enxerga; deixe vazio só se for enfeite.
 

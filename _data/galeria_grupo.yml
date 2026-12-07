@@ -1,22 +1,22 @@
 # Fotos da galeria da página Quem somos.
-- imagem: grupo/exemplo-1
+- imagem: /imagens/grupo/exemplo-1.webp
   alt: Foto placeholder 1.
   legenda: Foto placeholder 1
-- imagem: grupo/exemplo-2
+- imagem: /imagens/grupo/exemplo-2.webp
   alt: Foto placeholder 2
   legenda: Foto placeholder 2
-- imagem: grupo/exemplo-3
+- imagem: /imagens/grupo/exemplo-3.webp
   alt: Foto placeholder 3
   legenda: Foto placeholder 3
-- imagem: grupo/exemplo-1
+- imagem: /imagens/grupo/exemplo-1.webp
   alt: Foto placeholder 4
   legenda: Foto placeholder 4
-- imagem: grupo/exemplo-2
+- imagem: /imagens/grupo/exemplo-2.webp
   alt: Foto placeholder 5
   legenda: Foto placeholder 5
-- imagem: grupo/exemplo-3
+- imagem: /imagens/grupo/exemplo-3.webp
   alt: Foto placeholder 6
   legenda: Foto placeholder 6
-- imagem: grupo/exemplo-1
+- imagem: /imagens/grupo/exemplo-1.webp
   alt: Foto placeholder 7
   legenda: Foto placeholder 7

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Descobre o nome da imagem pronta (assets/img). Aceita o nome pronto (ex.: membros/maria) ou o caminho do original
+  guardado pelo painel (ex.: /imagens/membros/maria.jpg; a ligação fica em _data/origem_imagens.yml).
+  Resultado na variável nome_img. Parâmetro: nome.
+{%- endcomment -%}
+{%- assign nome_img = include.nome | default: '' -%}
+{%- assign inicio_img = nome_img | slice: 0, 8 -%}
+{%- if inicio_img == '/imagens' -%}
+{%- assign chave_img = nome_img | slice: 1, 600 -%}
+{%- elsif inicio_img == 'imagens/' -%}
+{%- assign chave_img = nome_img -%}
+{%- else -%}
+{%- assign chave_img = '' -%}
+{%- endif -%}
+{%- if chave_img != '' -%}
+{%- assign achado_img = site.data.origem_imagens[chave_img] -%}
+{%- if achado_img -%}{%- assign nome_img = achado_img -%}{%- endif -%}
+{%- endif -%}

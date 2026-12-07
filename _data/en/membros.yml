@@ -4,7 +4,7 @@
   funcao: Group Coordinator
   areas: '---'
   bio: '---'
-  foto: membros/exemplo-1
+  foto: /imagens/membros/exemplo-1.webp
   email: ''
   lattes: ''
   linkedin: ''
@@ -12,7 +12,7 @@
   categoria: membros
   funcao: Member
   areas: '---'
-  foto: membros/exemplo-2
+  foto: /imagens/membros/exemplo-2.webp
   email: ''
   lattes: ''
   linkedin: ''
@@ -20,7 +20,7 @@
   categoria: consultoria
   funcao: Consultant
   areas: '---'
-  foto: membros/exemplo-3
+  foto: /imagens/membros/exemplo-3.webp
   email: ''
   lattes: ''
   linkedin: ''

@@ -4,8 +4,8 @@ Processa tudo o que está em imagens/ (usado pelo GitHub Actions, mas também ro
 
 1. Para cada foto em imagens/<pasta>/<arquivo>, gera os tamanhos WebP e cadastra em _data/imagens.yml
    (o nome da imagem no site vira <pasta>/<nome-do-arquivo-sem-acentos>).
-2. Troca, nos arquivos de projetos, produções, notícias e _data, o caminho
-   /imagens/<pasta>/<arquivo> pelo nome pronto (<pasta>/<nome>).
+2. Registra em _data/origem_imagens.yml de qual original veio cada imagem pronta. O formulário do painel
+   continua guardando o caminho do original (ex.: /imagens/membros/maria.jpg) e o site faz a ligação sozinho.
 
 Pode rodar várias vezes: o que já foi preparado é pulado.
 Uso (na raiz do site):  python3 ferramentas/processar-imagens-novas.py
@@ -44,19 +44,15 @@ def main():
                     print(f"ERRO em {caminho}: {r.stderr.strip()}"); continue
                 feitas.append(nome)
             trocas[caminho] = nome
+    # Guarda de qual original veio cada imagem pronta (o formulário continua com o caminho do original).
+    c = os.path.join("_data", "origem_imagens.yml")
+    antigo = yaml.safe_load(open(c, encoding="utf-8")) or {} if os.path.exists(c) else {}
+    novo = dict(antigo); novo.update(trocas)
     total = 0
-    for pasta in ONDE_TROCAR:
-        for raiz, _, arquivos in os.walk(pasta):
-            for f in arquivos:
-                if not f.endswith((".md", ".yml", ".html")):
-                    continue
-                p = os.path.join(raiz, f)
-                s = open(p, encoding="utf-8").read(); novo = s
-                for origem, nome in trocas.items():
-                    novo = novo.replace("/" + origem, nome).replace(origem, nome)
-                if novo != s:
-                    open(p, "w", encoding="utf-8").write(novo); total += 1
-    print(f"Imagens preparadas: {', '.join(feitas) if feitas else 'nenhuma nova'}. Arquivos atualizados: {total}.")
+    if novo != antigo:
+        yaml.safe_dump(dict(sorted(novo.items())), open(c, "w", encoding="utf-8"), allow_unicode=True, sort_keys=False)
+        total = 1
+    print(f"Imagens preparadas: {', '.join(feitas) if feitas else 'nenhuma nova'}. Tabela de origens {'atualizada' if total else 'sem mudanças'}.")
 
 if __name__ == "__main__":
     main()
