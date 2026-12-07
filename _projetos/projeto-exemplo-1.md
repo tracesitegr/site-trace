@@ -8,10 +8,10 @@ temas:
 - site
 cartao:
   resumo: '---'
-  imagem: banners/trace-site
+  imagem: projetos/capas/exemplo-capa
 topo:
   subtitulo: '---'
-  capa: banners/trace-site
+  capa: projetos/capas/exemplo-capa
   capa_alt: '---'
 ficha:
   coordenacao: ''
@@ -24,10 +24,10 @@ ficha:
   aplicacao: ''
   outras: '---'
 galeria:
-- imagem: banners/trace-site
+- imagem: projetos/galerias/exemplo-galeria
   alt: '---'
   legenda: '---'
-- imagem: banners/trace-site
+- imagem: projetos/galerias/exemplo-galeria
   alt: '---'
   legenda: '---'
 midia:
@@ -36,7 +36,7 @@ midia:
 equipe:
 - nome: Membro exemplo
   funcao: '---'
-  foto: placeholders/a
+  foto: projetos/equipe/exemplo-pessoa
   alt: '---'
 ---
 \-\-\-

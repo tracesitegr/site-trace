@@ -7,9 +7,9 @@
 {%- assign orient = D.membros | where: "categoria", "orientacao" -%}
 {%- assign equipe_p = D.membros | where: "categoria", "membros" -%}
 {%- assign com_foto = "" | split: "" -%}
-{%- for m in orient -%}{%- unless m.foto contains "placeholders" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
+{%- for m in orient -%}{%- unless m.foto contains "/exemplo-" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
 {%- assign n_fixos = com_foto.size -%}
-{%- for m in equipe_p -%}{%- unless m.foto contains "placeholders" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
+{%- for m in equipe_p -%}{%- unless m.foto contains "/exemplo-" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
 {%- if include.envolver %}<div class="mod mod-avulso"><div class="mod-folha">{% endif %}
 <div class="mod-faixa mod-faixa-areia">
 <section class="container mod-fim" aria-labelledby="h-quem">

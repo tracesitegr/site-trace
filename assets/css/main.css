@@ -2329,11 +2329,11 @@ html:not([data-contraste]) .mod-faixa-hero .mod-lead { margin: var(--e4) 0 0; te
 html[data-contraste] .mod-h1-portal, html[data-contraste] .mod-h1-trace { display: inline; }
 
 /* Inicial, rodada 31: ornamento do topo passa a ser o símbolo do TrAce (versão branca do símbolo do próprio logo) */
-html:not([data-contraste]) .mod-faixa-hero::after { width: min(21rem, 34vw); aspect-ratio: 366 / 326; right: max(2rem, calc((100vw - 68rem) / 2 + 1rem)); background: url("../img/logo/trace-simbolo.webp") center / contain no-repeat; opacity: 0.92; }
+html:not([data-contraste]) .mod-faixa-hero::after { width: min(21rem, 34vw); aspect-ratio: 366 / 326; right: max(2rem, calc((100vw - 68rem) / 2 + 1rem)); background: url("../img/site/trace-simbolo.webp") center / contain no-repeat; opacity: 0.92; }
 @media (max-width: 55.99em) { html:not([data-contraste]) .mod-faixa-hero::after { opacity: 0.16; width: 17rem; right: -3rem; top: 34%; } }
 
 /* Inicial, rodada 32: símbolo do topo em vetor (SVG), nítido em qualquer tamanho */
-html:not([data-contraste]) .mod-faixa-hero::after { background-image: url("../img/logo/trace-simbolo.svg"); aspect-ratio: 183 / 163; }
+html:not([data-contraste]) .mod-faixa-hero::after { background-image: url("../img/site/trace-simbolo.svg"); aspect-ratio: 183 / 163; }
 
 /* Inicial, rodada 33: símbolo do topo maior e alinhado à borda direita dos painéis, centralizado na altura do texto */
 html:not([data-contraste]) .mod-faixa-hero::after { width: clamp(14rem, calc(100vw - 44rem), 31rem); right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; opacity: 1; }
@@ -2356,7 +2356,7 @@ html:not([data-contraste]) .mod-faixa-hero::after { width: clamp(14rem, calc(100
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] { --sec: var(--f-sobre); --sec-i: var(--i-sobre); --sec-s: var(--s-sobre); }
 /* faixa do topo */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo { position: relative; overflow: hidden; text-align: left; background: color-mix(in srgb, var(--i-sobre) 88%, #000); padding: var(--e7) 0 var(--e8); }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/logo/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/site/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .container { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; position: relative; z-index: 1; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .faixa-card { text-align: left; align-items: flex-start; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .migalhas ol { justify-content: flex-start; }
@@ -2390,7 +2390,7 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre:
    ========================================================================== */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] { --sec: var(--f-membros); --sec-i: var(--i-membros); }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo { position: relative; overflow: hidden; text-align: left; background: color-mix(in srgb, var(--i-membros) 88%, #000); padding: var(--e7) 0 var(--e8); }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/logo/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/site/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo .container { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; position: relative; z-index: 1; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo .faixa-card { text-align: left; align-items: flex-start; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo .migalhas ol { justify-content: flex-start; }
@@ -2748,7 +2748,7 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.
    Projetos, rodada 1: cabeçalho em bandeira, sem título "Lista de projetos", cartões novos
    ========================================================================== */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .faixa-titulo { position: relative; overflow: hidden; text-align: left; background: color-mix(in srgb, var(--i-projetos) 88%, #000); padding: var(--e7) 0 var(--e8); }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/logo/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/site/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .faixa-titulo .container { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; position: relative; z-index: 1; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .faixa-titulo .faixa-card { text-align: left; align-items: flex-start; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .faixa-titulo .migalhas ol { justify-content: flex-start; }
@@ -2859,7 +2859,7 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-p
    Produções: mesmo sistema de Projetos (cabeçalho em bandeira, cartões novos) e página de produção padronizada
    ========================================================================== */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo { position: relative; overflow: hidden; text-align: left; background: color-mix(in srgb, var(--i-producoes) 88%, #000); padding: var(--e7) 0 var(--e8); }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/logo/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/site/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo .container { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; position: relative; z-index: 1; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo .faixa-card { text-align: left; align-items: flex-start; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo .migalhas ol { justify-content: flex-start; }
@@ -2923,7 +2923,7 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-
    Notícias: mesmo sistema de Produções (lista com filtros)
    ========================================================================== */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="noticias"] .faixa-titulo { position: relative; overflow: hidden; text-align: left; background: color-mix(in srgb, var(--i-noticias) 88%, #000); padding: var(--e7) 0 var(--e8); }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="noticias"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/logo/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="noticias"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/site/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="noticias"] .faixa-titulo .container { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; position: relative; z-index: 1; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="noticias"] .faixa-titulo .faixa-card { text-align: left; align-items: flex-start; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="noticias"] .faixa-titulo .migalhas ol { justify-content: flex-start; }
@@ -2979,7 +2979,7 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="noticias"] .faixa-
 
 /* Contato padronizado */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo { position: relative; overflow: hidden; text-align: left; background: color-mix(in srgb, var(--i-contato) 88%, #000); padding: var(--e7) 0 var(--e8); }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/logo/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/site/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo .container { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; position: relative; z-index: 1; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo .faixa-card { text-align: left; align-items: flex-start; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo .migalhas ol { justify-content: flex-start; }
@@ -3054,7 +3054,7 @@ html[data-contraste] .encontre .encontre-texto strong, html[data-contraste] .enc
 
 /* Busca e 404 padronizadas */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo { position: relative; overflow: hidden; text-align: left; background: color-mix(in srgb, var(--i-inicio) 88%, #000); padding: var(--e7) 0 var(--e8); }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/logo/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/site/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .container { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; position: relative; z-index: 1; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .faixa-card { text-align: left; align-items: flex-start; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .migalhas ol { justify-content: flex-start; }
@@ -3125,48 +3125,7 @@ html .com-filtros > .filtros { position: static; max-height: none; overflow: vis
 html body .mod-fim, html body .contato-grade .contato-info, html body .contato-grade .contato-form, html body .com-filtros .cartao-proj, html body .sec-filhos .cartao-proj, html body .pessoa, html body .com-filtros .cartao-ref, html body .proj-pagina .cartao-ref { border-radius: var(--raio-canto, 1rem) !important; overflow: hidden; }
 html body .ficha-card { max-height: none; overflow: hidden; }
 
-/* TESTE (07/12): botão "Cores: moderno | clássico" no canto da página. Paleta clássica = cores do site antigo, só no tema claro.
-   Para remover o teste: apagar este bloco, o script "trace-paleta" em _includes/head.html e iniciarPaleta() em main.js. */
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]){
- --f-membros:#ffc95f; --i-membros:#9b461f; --s-membros:#fff3d9; --b-membros:#ffdf9c;
- --f-inicio:#088884; --i-inicio:#04504d; --s-inicio:#e4f3f2; --b-inicio:#8dcac8;
- --f-sobre:#ffc95f; --i-sobre:#9b461f; --s-sobre:#fff3d9; --b-sobre:#ffdf9c;
- --f-producoes:#9b461f; --i-producoes:#6e2d0f; --s-producoes:#f8ebe2; --b-producoes:#e2b99f;
- --f-contato:#f18654; --i-contato:#8a3a0c; --s-contato:#fdede2; --b-contato:#f7c4a5;
-}
-/* Início: faixa do topo no verde-azulado antigo */
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .mod-faixa-hero, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo { background: #088884 !important; }
-/* Sobre nós: faixa marrom, barras amarelas com texto escuro */
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo { background: #9b461f !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo [aria-current] { color:#ffe3a6 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec > h2, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre > h2 { background:#ffc95f !important; color:#3b1a08 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] main .botao, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] main .mod-btn { background:#ffc95f !important; color:#3b1a08 !important; }
-/* Produções: faixa marrom, detalhes amarelos */
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo { background: #9b461f !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo [aria-current] { color:#ffe3a6 !important; }
-/* Contato: laranja claro com texto escuro */
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo { background: #f18654 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo h1, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo [aria-current], html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo p { color:#2b1004 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-info .form-titulo, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-form .form-titulo, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-grade h2 { background:#f18654 !important; color:#2b1004 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] main button[type=submit], html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] main .botao { background:#f18654 !important; color:#2b1004 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .resumo > h2, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .prod-chaves > h2, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina h2 { background:#9b461f !important; color:#fff !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .resumo-texto { background:#f8ebe2 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .prod-chaves { background:#f8ebe2 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .prod-chaves .temas li, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .temas li { color:#6e2d0f !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .botao, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .botao-peq, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao button { background:#9b461f !important; color:#fff !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .ficha-card, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .ficha { --t-forte:#9b461f; }
-.paleta-botao { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; min-height: 2.75rem; padding: 0 1rem; border: 2px solid #1b2a2a; border-radius: 999px; background: #fff; color: #1b2a2a; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; box-shadow: 0 0.4rem 1.2rem -0.4rem rgba(0,0,0,.45); }
-.paleta-botao:hover { background: #1b2a2a; color: #fff; }
-@media print { .paleta-botao { display: none; } }
 
-/* Paleta clássica: Membros segue a cor de Quem somos (todas as páginas do grupo TrAce) */
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo { background:#9b461f !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo [aria-current] { color:#ffe3a6 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco > h2 { background:#ffc95f !important; color:#3b1a08 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa { background:#9b461f !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] main .botao, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] main .botao-peq { background:#ffc95f !important; color:#3b1a08 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .egressos > h2, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.egressos h2 { background:#ffc95f !important; color:#3b1a08 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .egressos li { color:#6e2d0f !important; border-color:#9b461f !important; }
 
 /* Bloco "Como citar" reorganizado (opção A, 07/12): citação em caixa com barra, "Copiar" largo, BibTeX e RIS lado a lado */
 .prod-pagina .citacao { padding: 1.1rem; }
@@ -3184,23 +3143,10 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-
 html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .citacao-ajuda { color: #4a4660; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .botao-peq { background: #fff; color: #42227f; border: 2px solid #5b3fb0; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .botao-peq:hover { background: #5b3fb0; color: #fff; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .botao-peq, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos a { background: #fff !important; color: #6e2d0f !important; border: 2px solid #9b461f !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .botao-peq:hover { background: #9b461f !important; color: #fff !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-texto { background: #f8ebe2; border-left-color: #9b461f; }
 @media print { .prod-pagina .citacao .citacao-formatos { display: none; } }
 html[data-escuro] .prod-pagina .citacao .citacao-formatos .botao-peq { border-color: var(--t-tinta); }
 html[data-escuro] .prod-pagina .citacao .citacao-formatos .botao-peq:hover { background: var(--t-tinta); color: #121f20; }
 
-/* Paleta clássica (TESTE): Produções = faixa AMARELA com título marrom, como no site antigo; filtros com corpo amarelo claro */
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo { background: #ffc95f !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo h1, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo p { color: #9b461f !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo [aria-current] { color: #6e2d0f !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo::after { filter: brightness(0); opacity: 0.16 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .filtros, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .filtros .filtros-corpo { background: #ffe4a3 !important; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .filtros .filtros-corpo { color: #3b1a08; }
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .filtros .filtros-corpo legend { color: #6e2d0f; }
-/* Sobre nós e Membros: migalha "TrAce" como etiqueta amarela com texto marrom */
-html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .migalhas li:last-child [aria-current] { background: #ffc95f; color: #9b461f !important; padding: 0.15rem 0.7rem; border-radius: 0.2rem 0.7rem 0.2rem 0.7rem; }
 
 /* Menu Projetos: segundo nível (projeto guarda-chuva com os projetos dele ao lado) */
 .subsub-grupo { display: flex; align-items: stretch; }

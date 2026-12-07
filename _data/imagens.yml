@@ -1,36 +1,47 @@
-banners/conheca-projetos:
-  h: 500
-  w: 1560
-  ws: [780, 1560]
-banners/quem-somos:
+grupo/exemplo-1: &id001
+  h: 480
+  w: 480
+  ws:
+  - 240
+  - 480
+grupo/exemplo-2: &id002
+  h: 480
+  w: 480
+  ws:
+  - 240
+  - 480
+grupo/exemplo-3: &id003
+  h: 480
+  w: 480
+  ws:
+  - 240
+  - 480
+grupo/quem-somos:
   h: 618
   w: 809
-  ws: [480, 809]
-banners/trace-site:
+  ws:
+  - 480
+  - 809
+membros/exemplo-1: *id001
+membros/exemplo-2: *id002
+membros/exemplo-3: *id003
+noticias/exemplo-aviso:
+  h: 500
+  w: 1560
+  ws:
+  - 780
+  - 1560
+projetos/capas/exemplo-capa: &id004
   h: 591
   w: 1440
-  ws: [720, 1440]
-logo/trace-logo:
+  ws:
+  - 720
+  - 1440
+projetos/equipe/exemplo-pessoa: *id001
+projetos/galerias/exemplo-galeria: *id004
+site/trace-logo:
   h: 183
   w: 460
-  ws: [240, 460]
-placeholders/a:
-  h: 480
-  w: 480
-  ws: [240, 480]
-placeholders/b:
-  h: 480
-  w: 480
-  ws: [240, 480]
-placeholders/c:
-  h: 480
-  w: 480
-  ws: [240, 480]
-projetos/lindworm-banner:
-  h: 433
-  w: 613
-  ws: [480, 613]
-projetos/lindworm-capa:
-  h: 900
-  w: 1600
-  ws: [480, 960, 1600]
+  ws:
+  - 240
+  - 460

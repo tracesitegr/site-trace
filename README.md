@@ -110,8 +110,13 @@ Os textos de cada página estão em `_data/textos/` (um arquivo por página). R�
 
 ### Pelo painel
 
-1. No painel, abra a aba **Imagens** (menu à esquerda) e envie a foto original (JPG ou PNG) para a pasta certa (`membros`, `projetos`, `noticias`, `banners` ou `apoio`).
-2. Volte ao formulário e, no campo da imagem, escreva `/imagens-novas/pasta/nome-do-arquivo.jpg` (a descrição do campo mostra o modelo). Clique em **Save**.
+1. No painel, abra a aba **Imagens** (menu à esquerda) e envie a foto original (JPG ou PNG) para a pasta certa:
+   - `membros`: fotos de membros, consultores e orientação;
+   - `projetos/capas`, `projetos/galerias` e `projetos/equipe` (equipe: quem contribuiu com o projeto, mesmo sem ser do TrAce);
+   - `noticias`: carrossel da inicial e páginas de notícias;
+   - `grupo`: Quem somos, galeria do grupo e logos de apoio.
+   Dá para criar subpastas (ícone de pasta com "+"): elas entram no nome da imagem.
+2. Volte ao formulário e, no campo da imagem, escreva `/imagens/pasta/nome-do-arquivo.jpg` (a descrição do campo mostra a pasta e o modelo certos). Clique em **Save**.
 3. Espere de 1 a 2 minutos. Um processo automático (aba **Actions**, "Preparar imagens novas") gera os tamanhos para o site e troca o caminho no campo pelo nome pronto.
 4. Recarregue o site. Se a imagem não apareceu, veja se a aba Actions está com ✓ verde.
 
@@ -241,11 +246,11 @@ Se aparecer erro, copie a mensagem inteira e envie para quem está ajudando.
 | `_data/` | Membros, egressos, carrossel, galeria, apoio, menu, `geral.yml` e os textos (`textos/`) |
 | `_data/ingles/` | Traduções escritas por você |
 | `_modelos/` | Modelos para copiar (não vão para o site) |
-| `assets/img/` | Imagens já preparadas (WebP) |
+| `assets/img/` | Imagens já preparadas (WebP), com as mesmas pastas de `imagens/`, mais `site/` (logo, símbolo e ícone do site: não são enviadas pelo painel) |
 | `assets/docs/` | PDFs |
 | `assets/css/main.css` | Aparência |
 | `assets/js/main.js` | Painel de acessibilidade, filtros, galeria, busca |
-| `imagens-novas/` | Originais enviadas pelo painel (não vão para o site) |
+| `imagens/` | Originais enviadas pelo painel: `membros/`, `projetos/` (capas, galerias, equipe), `noticias/` e `grupo/` (não vão para o site) |
 | `ferramentas/` | Scripts do processo automático |
 | `.github/` | O processo automático (imagens e inglês) |
 | `.pages.yml` | Configuração do painel |

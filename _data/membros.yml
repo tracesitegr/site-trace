@@ -1,15 +1,29 @@
-- nome: Orientação exemploo
+# Pessoas do grupo. Para adicionar alguém, copie um bloco abaixo (de '- nome' até o último campo) e edite.
+# categoria: orientacao | membros | consultoria
+# foto: nome da imagem dentro de assets/img/ (sem tamanho e sem .webp)
+# Campos vazios ("") não aparecem no site.
+- nome: Orientação exemplo
   categoria: orientacao
   funcao: Coordenadora do Grupo
-  areas: ---
-  bio: ---
+  areas: '---'
+  bio: '---'
+  foto: membros/exemplo-1
+  email: ''
+  lattes: ''
+  linkedin: ''
 - nome: Membro exemplo
   categoria: membros
   funcao: Membro
-  areas: ---
-  foto: placeholders/b
+  areas: '---'
+  foto: membros/exemplo-2
+  email: ''
+  lattes: ''
+  linkedin: ''
 - nome: Consultoria exemplo
   categoria: consultoria
   funcao: Consultor
-  areas: ---
-  foto: placeholders/c
+  areas: '---'
+  foto: membros/exemplo-3
+  email: ''
+  lattes: ''
+  linkedin: ''
