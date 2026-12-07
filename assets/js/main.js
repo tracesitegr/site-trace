@@ -415,7 +415,7 @@
       }
     });
     dlg.querySelector('[data-dlg-fechar]').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (!e.target.closest('img, button, .lb-barra')) dlg.close(); });   // clicar fora da imagem e dos botões fecha
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // só fecha clicando fora da janela (no fundo escurecido) ou no X
     dlg.addEventListener('close', function () { if (origem) origem.focus(); });
   }
 
@@ -615,26 +615,6 @@
   }
 
   /* Início ------------------------------------------------------------------ */
-  /* TESTE: botão que alterna entre as cores modernas (atuais) e as clássicas (do site antigo). */
-  function iniciarPaleta() {
-    var raiz = doc.documentElement;
-    var b = doc.createElement('button');
-    b.type = 'button';
-    b.className = 'paleta-botao';
-    function atualizar() {
-      var c = raiz.getAttribute('data-paleta') === 'classico';
-      b.textContent = c ? 'Cores: clássico (trocar para moderno)' : 'Cores: moderno (trocar para clássico)';
-    }
-    b.addEventListener('click', function () {
-      var c = raiz.getAttribute('data-paleta') === 'classico';
-      if (c) raiz.removeAttribute('data-paleta'); else raiz.setAttribute('data-paleta', 'classico');
-      try { localStorage.setItem('trace-paleta', c ? 'moderno' : 'classico'); } catch (x) {}
-      atualizar();
-    });
-    atualizar();
-    doc.body.appendChild(b);
-  }
-
   function iniciarBuscaTopo() {
     var form = doc.querySelector('.busca-topo');
     if (!form) return;
@@ -655,7 +635,6 @@
   }
 
   function iniciar() {
-    iniciarPaleta();
     iniciarPainelAcessibilidade();
     iniciarMenu();
     iniciarSubmenus();
