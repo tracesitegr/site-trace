@@ -2,25 +2,16 @@
 - nome: Orientação exemplo
   categoria: orientacao
   funcao: Group Coordinator
-  areas: '---'
+  areas: '---a'
   bio: '---'
   foto: /imagens/membros/exemplo-1.webp
-  email: ''
-  lattes: ''
-  linkedin: ''
 - nome: Membro exemplo
   categoria: membros
   funcao: Member
   areas: '---'
   foto: /imagens/membros/exemplo-2.webp
-  email: ''
-  lattes: ''
-  linkedin: ''
 - nome: Consultoria exemplo
   categoria: consultoria
   funcao: Consultant
   areas: '---'
   foto: /imagens/membros/exemplo-3.webp
-  email: ''
-  lattes: ''
-  linkedin: ''
