@@ -110,10 +110,12 @@ Os textos de cada página estão em `_data/textos/` (um arquivo por página). R�
 
 ### Pelo painel
 
-1. No campo de imagem, clique e **envie a foto original** (JPG ou PNG). Ela vai para a pasta `imagens-novas/`.
-2. Clique em **Save**.
-3. Espere de 1 a 2 minutos. Um processo automático (aba **Actions**, "Preparar imagens novas") gera os tamanhos para o site e troca o caminho no campo.
+1. No painel, abra a aba **Imagens** (menu à esquerda) e envie a foto original (JPG ou PNG) para a pasta certa (`membros`, `projetos`, `noticias`, `banners` ou `apoio`).
+2. Volte ao formulário e, no campo da imagem, escreva `/imagens-novas/pasta/nome-do-arquivo.jpg` (a descrição do campo mostra o modelo). Clique em **Save**.
+3. Espere de 1 a 2 minutos. Um processo automático (aba **Actions**, "Preparar imagens novas") gera os tamanhos para o site e troca o caminho no campo pelo nome pronto.
 4. Recarregue o site. Se a imagem não apareceu, veja se a aba Actions está com ✓ verde.
+
+Os campos de imagem são de texto de propósito: assim o painel aceita as imagens que já estavam no site (como `placeholders/a`) e não trava o salvamento.
 
 Dicas: fotos de pessoas funcionam melhor na vertical (4 por 5). Use nomes simples; acentos e espaços se ajustam sozinhos. Escreva sempre o texto alternativo (`alt`) descrevendo a imagem para quem não enxerga; deixe vazio só se for enfeite.
 
