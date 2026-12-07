@@ -1,0 +1,43 @@
+# Itens do menu principal, na ordem em que aparecem.
+# tema: cor da página (inicio, sobre, membros, projetos, producoes ou contato).
+# filhos: itens do submenu. auto: projetos = o submenu lista todos os projetos automaticamente.
+# secao: endereços que fazem este item aparecer como "página atual".
+- titulo: Início
+  url: /
+  tema: inicio
+- titulo: TrAce
+  url: /quem-somos/
+  tema: sobre
+  secao:
+    - /quem-somos/
+    - /membros/
+    - /acessibilidade/
+  filhos:
+    - titulo: Sobre nós
+      url: /quem-somos/
+      tema: sobre
+    - titulo: Membros
+      url: /membros/
+      tema: membros
+    - titulo: Acessibilidade
+      url: /acessibilidade/
+      tema: sobre
+- titulo: Projetos
+  url: /projetos/
+  tema: projetos
+  secao:
+    - /projetos/
+  auto: projetos
+- titulo: Produções
+  url: /producoes/
+  tema: producoes
+  secao:
+    - /producoes/
+- titulo: Notícias
+  url: /noticias/
+  tema: noticias
+  secao:
+    - /noticias/
+- titulo: Contato
+  url: /contato/
+  tema: contato

@@ -1,0 +1,36 @@
+banners/conheca-projetos:
+  h: 500
+  w: 1560
+  ws: [780, 1560]
+banners/quem-somos:
+  h: 618
+  w: 809
+  ws: [480, 809]
+banners/trace-site:
+  h: 591
+  w: 1440
+  ws: [720, 1440]
+logo/trace-logo:
+  h: 183
+  w: 460
+  ws: [240, 460]
+placeholders/a:
+  h: 480
+  w: 480
+  ws: [240, 480]
+placeholders/b:
+  h: 480
+  w: 480
+  ws: [240, 480]
+placeholders/c:
+  h: 480
+  w: 480
+  ws: [240, 480]
+projetos/lindworm-banner:
+  h: 433
+  w: 613
+  ws: [480, 613]
+projetos/lindworm-capa:
+  h: 900
+  w: 1600
+  ws: [480, 960, 1600]
