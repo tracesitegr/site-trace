@@ -11,8 +11,7 @@ lang: pt-BR
 #   baseurl: "/nome-do-repositorio"
 # - GitHub Pages de usuário/organização ou domínio próprio: deixe vazio.
 url: ""
-baseurl: ""   # TROCAR: se o endereço for usuario.github.io/nome-do-repositorio, escreva "/nome-do-repositorio" (veja o README.md, seção 9)
-
+baseurl: "/site-trace"
 # Descrição, formulário, redes sociais, contato e rodapé: ficam em _data/geral.yml (editável pelo painel).
 
 # Projetos e produções são "coleções": cada item é um arquivo de texto em
