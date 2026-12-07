@@ -1,29 +1,16 @@
-# Pessoas do grupo. Para adicionar alguém, copie um bloco abaixo (de '- nome' até o último campo) e edite.
-# categoria: orientacao | membros | consultoria
-# foto: caminho da imagem original, como o painel grava (ex.: /imagens/membros/maria.jpg)
-# Campos vazios ("") não aparecem no site.
 - nome: Orientação exemplo
   categoria: orientacao
   funcao: Coordenadora do Grupo
-  areas: '---'
-  bio: '---'
+  areas: ---a
+  bio: ---
   foto: /imagens/membros/exemplo-1.webp
-  email: ''
-  lattes: ''
-  linkedin: ''
 - nome: Membro exemplo
   categoria: membros
   funcao: Membro
-  areas: '---'
+  areas: ---
   foto: /imagens/membros/exemplo-2.webp
-  email: ''
-  lattes: ''
-  linkedin: ''
 - nome: Consultoria exemplo
   categoria: consultoria
   funcao: Consultor
-  areas: '---'
+  areas: ---
   foto: /imagens/membros/exemplo-3.webp
-  email: ''
-  lattes: ''
-  linkedin: ''
