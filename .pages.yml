@@ -120,7 +120,10 @@ content:
         label: "Membros: adicionar, editar e tirar pessoas"
         type: file
         path: _data/membros.yml
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{nome} ({funcao})"
         fields:
           - { name: nome, label: "Nome completo", type: string, description: "Aparece no cartão da pessoa, na página Membros. Para aparecer no perfil dela, escreva igual ao nome usado na equipe dos projetos." }
           - { name: categoria, label: "Grupo da pessoa", type: select, options: { values: [ { value: orientacao, label: Orientação }, { value: membros, label: Membro }, { value: consultoria, label: Consultoria } ] }, description: "Decide em qual seção da página Membros o cartão aparece: Orientação (cartão grande), Membros ou Consultoria." }
@@ -178,14 +181,14 @@ content:
             type: object
             fields:
               - { name: resumo, label: "Resumo curto (só nos cartões)", type: text, description: "Aparece só nos cartões do projeto (lista de Projetos, página inicial e busca). Escreva 2 ou 3 linhas; o texto completo vai em 'Sobre o projeto'." }
-              - { name: imagem, label: "Imagem do cartão", type: image, options: { media: imagens, path: imagens/projetos/capas, extensions: [jpg, jpeg, png, webp] }, description: "Aparece só no cartão do projeto (lista de Projetos, página inicial e guarda-chuva). Envie a foto original; o site prepara os tamanhos." }
+              - { name: imagem, label: "Imagem do cartão", type: image, options: { media: imagens, path: imagens/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece só no cartão do projeto (lista de Projetos, página inicial e guarda-chuva). Envie a foto original; o site prepara os tamanhos. Dica: guarde as fotos de cada projeto na pasta dele: imagens/projetos/nome-do-projeto/capa." }
           - name: topo
             label: "Topo da página do projeto"
             description: "Frase e banner que aparecem na faixa do topo da página."
             type: object
             fields:
               - { name: subtitulo, label: "Frase de apoio (abaixo do nome)", type: string, description: "Aparece em amarelo, abaixo do nome, na faixa do topo da página do projeto." }
-              - { name: capa, label: "Imagem do topo da página do projeto", type: image, options: { media: imagens, path: imagens/projetos/capas, extensions: [jpg, jpeg, png, webp] }, description: "Aparece como banner largo (cortado em formato panorâmico) no alto da página do projeto, abaixo da faixa colorida." }
+              - { name: capa, label: "Imagem do topo da página do projeto", type: image, options: { media: imagens, path: imagens/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece como banner largo (cortado em formato panorâmico) no alto da página do projeto, abaixo da faixa colorida. Dica: guarde as fotos de cada projeto na pasta dele: imagens/projetos/nome-do-projeto/capa." }
               - { name: capa_alt, label: "Descrição da imagem do topo [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
           - { name: body, label: "Texto da seção 'Sobre o projeto'", type: rich-text, description: "Aparece na página do projeto, abaixo do banner, na caixa à esquerda da ficha." }
           - name: ficha
@@ -208,7 +211,7 @@ content:
             type: object
             list: true
             fields:
-              - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens/projetos/galerias, extensions: [jpg, jpeg, png, webp] }, description: "Foto da galeria do projeto." }
+              - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Foto da galeria do projeto. Dica: guarde as fotos de cada projeto na pasta dele: imagens/projetos/nome-do-projeto/galeria." }
               - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text }
               - { name: legenda, label: "Legenda", type: string }
               - { name: rotulo_padrao, label: "Nome padrão das galerias (leitores de tela)", type: string }
@@ -227,7 +230,7 @@ content:
             fields:
               - { name: nome, label: "Nome da pessoa", type: string, description: "Aparece no cartão da equipe. Escreva igual ao nome em Membros, para o projeto aparecer no perfil dela." }
               - { name: funcao, label: "Função no projeto (etiqueta)", type: string, description: "Aparece como etiqueta colorida embaixo do nome, na seção Equipe. Palavra ou duas, por exemplo: Coordenação, Tradução, Audiodescrição. Vazio = a etiqueta some." }
-              - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens/projetos/equipe, extensions: [jpg, jpeg, png, webp] }, description: "Pessoa que contribuiu com o projeto (não precisa ser do TrAce)." }
+              - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Pessoa que contribuiu com o projeto (não precisa ser do TrAce). Dica: guarde as fotos de cada projeto na pasta dele: imagens/projetos/nome-do-projeto/equipe." }
               - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text }
           - { name: par, label: "Avançado: versão LLA, de qual projeto? (só se esta página for a versão LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Nos outros projetos, deixe vazio." }
           - { name: guarda_chuva, label: "Avançado: faz parte de qual projeto guarda-chuva? (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Ex.: um livro que faz parte do Projeto Era Uma Vez. A página do guarda-chuva mostra os livros dele. Nas versões LLA, deixe vazio." }
@@ -248,7 +251,7 @@ content:
                 type: image
                 options:
                   media: imagens
-                  path: imagens/projetos/capas
+                  path: imagens/projetos
                   extensions: [jpg, jpeg, png, webp]
                 description: Vazio = aparece o texto em português.
             - name: topo
@@ -261,7 +264,7 @@ content:
                 type: image
                 options:
                   media: imagens
-                  path: imagens/projetos/capas
+                  path: imagens/projetos
                   extensions: [jpg, jpeg, png, webp]
                 description: Vazio = aparece o texto em português.
               - {name: capa_alt, label: 'Descrição da imagem do topo [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
@@ -290,7 +293,7 @@ content:
                 type: image
                 options:
                   media: imagens
-                  path: imagens/projetos/galerias
+                  path: imagens/projetos
                   extensions: [jpg, jpeg, png, webp]
                 description: Vazio = aparece o texto em português.
               - {name: alt, label: 'Descrição da foto [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
