@@ -1,0 +1,1197 @@
+# Configuração do Pages CMS: o painel visual para editar o site sem mexer em código.
+# Entre em https://app.pagescms.org com a conta do GitHub e abra o repositório NOME-DO-REPOSITORIO.
+# Cada alteração salva vira um commit no GitHub e o site se atualiza sozinho.
+#
+# IMAGENS: envie a foto original pelo próprio campo de imagem. Um processo automático do GitHub
+# prepara os tamanhos e ajusta o campo em cerca de 1 a 2 minutos.
+
+media:
+  - name: imagens
+    label: Imagens
+    input: imagens-novas
+    output: /imagens-novas
+  - name: documentos
+    label: Documentos (PDF)
+    input: assets/docs
+    output: /assets/docs
+
+content:
+  # =================================================================== PÁGINA INICIAL
+  - name: g-inicio
+    label: "1. Página inicial"
+    type: group
+    items:
+      - name: inicio
+        label: "Início: textos, projetos e produções em destaque"
+        type: file
+        path: _data/textos/inicio.yml
+        fields:
+          - { name: portal, label: "Início: palavra pequena acima do nome", type: string, description: "Aparece em letra pequena no bloco verde do topo da página inicial. Ex.: Portal." }
+          - { name: nome, label: "Início: nome grande do topo", type: string, description: "Aparece em letras enormes no bloco verde do topo da página inicial." }
+          - { name: subtitulo, label: "Início: frase em amarelo abaixo do nome", type: string, description: "Aparece em amarelo, logo abaixo do nome grande, no topo da página inicial." }
+          - { name: apresentacao, label: "Início: texto de apresentação do topo", type: text, description: "Aparece no bloco verde do topo da página inicial, abaixo da frase em amarelo." }
+          - { name: avisos_titulo, label: "Início: título da faixa de avisos e novidades", type: string, description: "Aparece na faixa vinho que fica acima do carrossel e da lista de notícias, na página inicial." }
+          - { name: destaques_titulo, label: "Início: título da faixa de projetos", type: string, description: "Aparece na faixa azul acima dos 3 cartões de projeto, na página inicial." }
+          - { name: projetos_inicio, label: "Início: projetos fixos (até 3)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title, multiple: true }, description: "Aparecem nos 3 cartões da faixa azul da página inicial. Os escolhidos ficam sempre ali; os lugares que sobrarem são sorteados a cada visita. Vazio = os 3 sorteados." }
+          - { name: recentes_titulo, label: "Início: título da faixa de produções", type: string, description: "Aparece na faixa roxa acima da lista de produções, na página inicial." }
+          - { name: producoes_inicio, label: "Início: produções fixas (até 5)", type: reference, options: { collection: producoes, value: "{title}", label: "{title}", search: title, multiple: true }, description: "Aparecem na lista roxa da página inicial. As escolhidas vêm primeiro; o resto dos 5 lugares é completado com as mais recentes (pelo ano)." }
+      - name: carrossel
+        label: "Início: slides do carrossel (avisos e novidades)"
+        type: file
+        path: _data/carrossel.yml
+        list: true
+        fields:
+          - { name: imagem, label: "Imagem do slide", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Aparece grande no carrossel da faixa 'Avisos e novidades', na página inicial. Use a mesma proporção em todos os slides." }
+          - { name: alt, label: "Descrição da imagem [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela. Descreva o que aparece, incluindo os textos da imagem. Não deixe vazio." }
+          - name: en
+            label: English (versão em inglês)
+            type: object
+            description: Preencha só o que quiser mudar. O que ficar vazio aparece em português na versão em inglês.
+            fields:
+            - name: imagem
+              label: Imagem em inglês (opcional; vazio = a mesma)
+              type: image
+              options:
+                media: imagens
+                path: imagens-novas/banners
+                extensions: [jpg, jpeg, png, webp]
+              description: Vazio = aparece o texto em português.
+            - {name: alt, label: 'Descrição da imagem [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
+      - name: quem_faz
+        label: "Faixa 'Quem faz o TrAce' (Início e Quem somos)"
+        type: file
+        path: _data/textos/quem_faz.yml
+        fields:
+          - { name: titulo, label: "Título da faixa de fotos dos membros", type: string, description: "Aparece na faixa verde com fotos redondas, na página inicial e em Quem somos." }
+          - { name: botao, label: "Texto do botão da faixa de fotos", type: string, description: "É o botão da mesma faixa (na página inicial e em Quem somos) que leva à página Membros." }
+
+  # =================================================================== SOBRE O GRUPO
+  - name: g-sobre
+    label: "2. Sobre o grupo (Quem somos e Membros)"
+    type: group
+    items:
+      - name: quem_somos
+        label: "Quem somos: foto, texto e títulos"
+        type: file
+        path: _data/textos/quem_somos.yml
+        fields:
+          - { name: imagem, label: "Quem somos: foto principal", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Aparece ao lado do texto de apresentação, no topo da página Quem somos." }
+          - { name: imagem_alt, label: "Descrição da foto [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+          - { name: texto, label: "Quem somos: texto de apresentação do grupo", type: text, description: "Aparece ao lado da foto principal, na página Quem somos. Deixe uma linha em branco entre um parágrafo e outro." }
+          - { name: galeria_titulo, label: "Quem somos: título da galeria de fotos", type: string, description: "Aparece na faixa colorida acima da grade de fotos, na página Quem somos." }
+          - { name: encontre_titulo, label: "Quem somos: título do bloco final (Instagram e contato)", type: string, description: "Aparece no bloco escuro do fim da página Quem somos, junto dos botões de Instagram e Contato." }
+      - name: galeria
+        label: "Quem somos: fotos da galeria"
+        type: file
+        path: _data/galeria_grupo.yml
+        list: true
+        fields:
+          - { name: imagem, label: "Foto da galeria", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece como miniatura quadrada na galeria da página Quem somos e, ao clicar, ampliada." }
+          - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+          - { name: legenda, label: "Legenda", type: string, description: "Aparece ao passar o mouse sobre a miniatura e embaixo da foto ampliada." }
+          - name: en
+            label: English (versão em inglês)
+            type: object
+            description: Preencha só o que quiser mudar. O que ficar vazio aparece em português na versão em inglês.
+            fields:
+            - name: imagem
+              label: Foto em inglês (opcional)
+              type: image
+              options:
+                media: imagens
+                path: imagens-novas/projetos
+                extensions: [jpg, jpeg, png, webp]
+              description: Vazio = aparece o texto em português.
+            - {name: alt, label: 'Descrição da foto [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
+            - {name: legenda, label: Legenda (em inglês), type: string, description: Vazio = aparece o texto em português.}
+      - name: membros_textos
+        label: "Membros: textos e títulos da página"
+        type: file
+        path: _data/textos/membros.yml
+        fields:
+          - { name: titulo, label: "Membros: título da página", type: string, description: "Aparece na faixa colorida do topo da página Membros." }
+          - { name: intro_1, label: "Membros: texto de abertura, 1º parágrafo", type: text, description: "Aparece em tamanho maior, logo abaixo da faixa do topo da página Membros." }
+          - { name: intro_2, label: "Membros: texto de abertura, 2º parágrafo (recado)", type: text, description: "Aparece num recadinho colorido, abaixo do 1º parágrafo, na página Membros." }
+          - { name: orientadora_titulo, label: "Membros: título da seção da orientadora", type: string, description: "Aparece na faixa colorida acima do cartão grande da orientadora." }
+          - { name: membros_titulo, label: "Membros: título da seção dos membros", type: string, description: "Aparece na faixa colorida acima dos cartões dos membros." }
+          - { name: consultores_titulo, label: "Membros: título da seção dos consultores", type: string, description: "Aparece na faixa colorida acima dos cartões dos consultores." }
+          - { name: egressos_titulo, label: "Membros: título da seção dos egressos", type: string, description: "Aparece na faixa colorida acima dos nomes dos egressos." }
+      - name: membros
+        label: "Membros: adicionar, editar e tirar pessoas"
+        type: file
+        path: _data/membros.yml
+        list: true
+        fields:
+          - { name: nome, label: "Nome completo", type: string, description: "Aparece no cartão da pessoa, na página Membros. Para aparecer no perfil dela, escreva igual ao nome usado na equipe dos projetos." }
+          - { name: categoria, label: "Grupo da pessoa", type: select, options: { values: [ { value: orientacao, label: Orientação }, { value: membros, label: Membro }, { value: consultoria, label: Consultoria } ] }, description: "Decide em qual seção da página Membros o cartão aparece: Orientação (cartão grande), Membros ou Consultoria." }
+          - { name: funcao, label: "Função (etiqueta no cartão)", type: select, options: { values: [Coordenadora do Grupo, Membro, Ouvinte, Consultor, Consultora, Consultor AD, Consultora em AD] }, description: "Aparece como etiqueta colorida no cartão da pessoa, na página Membros." }
+          - { name: areas, label: "Áreas de atuação", type: string, description: "Aparece no cartão da pessoa, na página Membros." }
+          - { name: bio, label: "Apresentação curta (opcional)", type: text, description: "Aparece só no cartão grande da orientadora, na página Membros." }
+          - { name: foto, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] }, description: "Aparece no cartão da pessoa (e nas fotos redondas da faixa 'Quem faz o TrAce'). Foto vertical (4 por 5) funciona melhor." }
+          - { name: email, label: "E-mail", type: string, description: "Vira o botão de e-mail do cartão. Vazio = o botão some." }
+          - { name: lattes, label: "Endereço do Currículo Lattes", type: string, description: "Vira o botão Lattes do cartão. Vazio = o botão some." }
+          - { name: linkedin, label: "Endereço do LinkedIn", type: string, description: "Vira o botão LinkedIn do cartão. Vazio = o botão some." }
+          - name: en
+            label: English (versão em inglês)
+            type: object
+            description: Preencha só o que quiser mudar. O que ficar vazio aparece em português na versão em inglês. A função, se vazia, usa a tradução da lista de etiquetas.
+            fields:
+            - {name: funcao, label: Função (em inglês), type: string, description: Vazio = aparece o texto em português.}
+            - {name: areas, label: Áreas de atuação (em inglês), type: string, description: Vazio = aparece o texto em português.}
+            - {name: bio, label: Biografia (em inglês), type: text, description: Vazio = aparece o texto em português.}
+      - name: egressos
+        label: "Membros: egressos (quem já passou pelo grupo)"
+        type: file
+        path: _data/egressos.yml
+        # Sem campos: abre como texto. Um nome por linha, começando com "- ".
+
+  # =================================================================== PROJETOS
+  - name: g-projetos
+    label: "3. Projetos"
+    type: group
+    items:
+      - name: projetos_textos
+        label: "Projetos: textos da página de lista"
+        type: file
+        path: _data/textos/projetos.yml
+        fields:
+          - { name: titulo, label: "Projetos: título da página", type: string, description: "Aparece na faixa colorida do topo da página Projetos." }
+          - { name: apresentacao, label: "Projetos: texto de apresentação", type: text, description: "Aparece abaixo do título, na faixa do topo da página Projetos." }
+          - { name: filhos_titulo, label: "Título da seção dos projetos de um guarda-chuva", type: string, description: "Aparece na faixa roxa da página de um projeto guarda-chuva, acima dos cartões dos projetos que fazem parte dele." }
+      - name: projetos
+        label: "Projetos: adicionar, editar e apagar"
+        type: collection
+        path: _projetos
+        exclude: [README.md]
+        view:
+          fields: [title, ano, situacao]
+          primary: title
+          sort: [title]
+        fields:
+          - { name: title, label: "Nome do projeto", type: string, required: true, description: "Aparece nos cartões, no topo da página do projeto, no menu Projetos e no rodapé. Se mudar o nome, mude também o campo 'Projeto' das produções, a versão LLA e o guarda-chuva." }
+          - { name: ano, label: "Ano do projeto", type: string, description: "Aparece no cartão, na faixa do topo e na ficha da página do projeto. Pode ser um número (2026) ou um texto (Em breve)." }
+          - { name: situacao, label: "Situação do projeto", type: select, options: { values: [Em andamento, Concluído, Em breve, Em pausa] }, description: "Aparece no cartão, na faixa do topo e na ficha da página do projeto. Também vira filtro na lista de Projetos." }
+          - { name: temas, label: "Temas do projeto (escolha da lista)", type: select, options: { multiple: true, values: [livro multiformato, audiodescrição, leitura fácil, Libras, pesquisa, livro, acervo, site, acessibilidade, web, tradução, legendagem, formação, Teste] }, description: "Viram etiquetas no cartão e na ficha da página do projeto, e filtros na lista de Projetos. Falta algum tema? Peça para acrescentar à lista." }
+          - name: cartao
+            label: "Cartão do projeto (lista, página inicial e busca)"
+            description: "Só o que aparece no cartão do projeto."
+            type: object
+            fields:
+              - { name: resumo, label: "Resumo curto (só nos cartões)", type: text, description: "Aparece só nos cartões do projeto (lista de Projetos, página inicial e busca). Escreva 2 ou 3 linhas; o texto completo vai em 'Sobre o projeto'." }
+              - { name: imagem, label: "Imagem do cartão", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece só no cartão do projeto (lista de Projetos, página inicial e guarda-chuva). Envie a foto original; o site prepara os tamanhos." }
+          - name: topo
+            label: "Topo da página do projeto"
+            description: "Frase e banner que aparecem na faixa do topo da página."
+            type: object
+            fields:
+              - { name: subtitulo, label: "Frase de apoio (abaixo do nome)", type: string, description: "Aparece em amarelo, abaixo do nome, na faixa do topo da página do projeto." }
+              - { name: capa, label: "Imagem do topo da página do projeto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece como banner largo (cortado em formato panorâmico) no alto da página do projeto, abaixo da faixa colorida." }
+              - { name: capa_alt, label: "Descrição da imagem do topo [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+          - { name: body, label: "Texto da seção 'Sobre o projeto'", type: rich-text, description: "Aparece na página do projeto, abaixo do banner, na caixa à esquerda da ficha." }
+          - name: ficha
+            label: "Ficha do projeto (o que ficar vazio some)"
+            description: "É o quadro azul ao lado do texto, na página do projeto. Cada campo vazio some da ficha."
+            type: object
+            fields:
+              - { name: coordenacao, label: "Coordenação", type: string }
+              - { name: parceria, label: "Parceria", type: string }
+              - { name: financiamento, label: "Financiamento", type: string }
+              - { name: formato, label: "Formato", type: string }
+              - { name: publico, label: "Público de interesse", type: string }
+              - { name: objetivo, label: "Objetivo", type: string }
+              - { name: recorte, label: "Recorte", type: string }
+              - { name: aplicacao, label: "Aplicação", type: string }
+              - { name: outras, label: "Outras informações", type: text }
+          - name: galeria
+            label: "Galeria de fotos da página do projeto"
+            description: "Aparecem na seção Galeria da página do projeto, em miniaturas de tamanho fixo. Sem fotos, a seção some."
+            type: object
+            list: true
+            fields:
+              - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
+              - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text }
+              - { name: legenda, label: "Legenda", type: string }
+              - { name: rotulo_padrao, label: "Nome padrão das galerias (leitores de tela)", type: string }
+          - name: midia
+            label: "Vídeo e arquivo para baixar"
+            description: "Vídeo vazio = a seção some. PDF vazio = o botão some."
+            type: object
+            fields:
+              - { name: video, label: "Vídeo do YouTube (só o código)", type: string, description: "Aparece na seção Vídeo da página do projeto. É o final do endereço, depois de v=. Vazio = a seção some." }
+              - { name: pdf, label: "Arquivo PDF para baixar", type: file, options: { media: documentos }, description: "Vira o botão Baixar PDF no fim da ficha da página do projeto. Vazio = o botão não aparece." }
+          - name: equipe
+            label: "Equipe do projeto"
+            description: "Aparece como cartões na seção Equipe da página do projeto."
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: "Nome da pessoa", type: string, description: "Aparece no cartão da equipe. Escreva igual ao nome em Membros, para o projeto aparecer no perfil dela." }
+              - { name: funcao, label: "Função no projeto (etiqueta)", type: string, description: "Aparece como etiqueta colorida embaixo do nome, na seção Equipe. Palavra ou duas, por exemplo: Coordenação, Tradução, Audiodescrição. Vazio = a etiqueta some." }
+              - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] } }
+              - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text }
+          - { name: par, label: "Avançado: versão LLA, de qual projeto? (só se esta página for a versão LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Nos outros projetos, deixe vazio." }
+          - { name: guarda_chuva, label: "Avançado: faz parte de qual projeto guarda-chuva? (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Ex.: um livro que faz parte do Projeto Era Uma Vez. A página do guarda-chuva mostra os livros dele. Nas versões LLA, deixe vazio." }
+          - { name: permalink, label: "Avançado: endereço da página (só versões LLA)", type: string, hidden: true }
+          - name: en
+            label: English (versão em inglês)
+            type: object
+            description: Preencha só o que quiser mudar. O que ficar vazio aparece em português na versão em inglês.
+            fields:
+            - {name: title, label: Nome do projeto (em inglês), type: string, description: "Preencher faz o projeto aparecer no site em inglês. Vazio = o projeto não aparece em inglês."}
+            - name: cartao
+              label: Cartão do projeto
+              type: object
+              fields:
+              - {name: resumo, label: Resumo do cartão (em inglês), type: text, description: Vazio = aparece o texto em português.}
+              - name: imagem
+                label: Imagem do cartão em inglês (opcional; vazio = a mesma da versão em português)
+                type: image
+                options:
+                  media: imagens
+                  path: imagens-novas/projetos
+                  extensions: [jpg, jpeg, png, webp]
+                description: Vazio = aparece o texto em português.
+            - name: topo
+              label: Topo da página
+              type: object
+              fields:
+              - {name: subtitulo, label: Subtítulo (em inglês), type: string, description: Vazio = aparece o texto em português.}
+              - name: capa
+                label: Imagem do topo em inglês (opcional; vazio = a mesma da versão em português)
+                type: image
+                options:
+                  media: imagens
+                  path: imagens-novas/projetos
+                  extensions: [jpg, jpeg, png, webp]
+                description: Vazio = aparece o texto em português.
+              - {name: capa_alt, label: 'Descrição da imagem do topo [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
+            - name: ficha
+              label: Ficha do projeto (o que ficar vazio some)
+              description: É o quadro azul ao lado do texto, na página do projeto. Cada campo vazio some da ficha.
+              type: object
+              fields:
+              - {name: coordenacao, label: Coordenação, type: string, description: Vazio = aparece o texto em português.}
+              - {name: parceria, label: Parceria, type: string, description: Vazio = aparece o texto em português.}
+              - {name: financiamento, label: Financiamento, type: string, description: Vazio = aparece o texto em português.}
+              - {name: formato, label: Formato, type: string, description: Vazio = aparece o texto em português.}
+              - {name: publico, label: Público de interesse, type: string, description: Vazio = aparece o texto em português.}
+              - {name: objetivo, label: Objetivo, type: string, description: Vazio = aparece o texto em português.}
+              - {name: recorte, label: Recorte, type: string, description: Vazio = aparece o texto em português.}
+              - {name: aplicacao, label: Aplicação, type: string, description: Vazio = aparece o texto em português.}
+              - {name: outras, label: Outras informações, type: text, description: Vazio = aparece o texto em português.}
+            - name: galeria
+              label: 'Galeria: textos em inglês'
+              type: object
+              list: true
+              description: Na MESMA ORDEM da galeria em português (a 1ª linha aqui é a 1ª foto, e assim por diante). Pode deixar linhas vazias.
+              fields:
+              - name: imagem
+                label: Foto em inglês (opcional)
+                type: image
+                options:
+                  media: imagens
+                  path: imagens-novas/projetos
+                  extensions: [jpg, jpeg, png, webp]
+                description: Vazio = aparece o texto em português.
+              - {name: alt, label: 'Descrição da foto [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
+              - {name: legenda, label: Legenda (em inglês), type: string, description: Vazio = aparece o texto em português.}
+            - name: midia
+              label: Arquivo para baixar em inglês
+              type: object
+              fields:
+              - name: pdf
+                label: Arquivo PDF para baixar
+                type: file
+                options: {media: documentos}
+                description: Vira o botão Baixar PDF no fim da ficha da página do projeto. Vazio = o botão não aparece. Vazio = aparece o texto em português.
+            - name: equipe
+              label: 'Equipe: função em inglês'
+              type: object
+              list: true
+              description: Na MESMA ORDEM da equipe em português.
+              fields:
+              - {name: funcao, label: Função no projeto (em inglês), type: string, description: Vazio = aparece o texto em português.}
+            - {name: texto, label: Texto "Sobre o projeto" (em inglês), type: text, description: Aceita formatação simples em Markdown (parágrafos separados por linha em branco). Vazio = aparece o texto em português.}
+
+  # =================================================================== PRODUÇÕES
+  - name: g-producoes
+    label: "4. Produções"
+    type: group
+    items:
+      - name: producoes_textos
+        label: "Produções: textos da página de lista"
+        type: file
+        path: _data/textos/producoes.yml
+        fields:
+          - { name: titulo, label: "Produções: título da página", type: string, description: "Aparece na faixa colorida do topo da página Produções." }
+          - { name: apresentacao, label: "Produções: texto de apresentação", type: text, description: "Aparece abaixo do título, na faixa do topo da página Produções." }
+      - name: producoes
+        label: "Produções: adicionar, editar e apagar (artigos, TCCs, livros...)"
+        type: collection
+        path: _producoes
+        exclude: [README.md]
+        view:
+          fields: [title, tipo, ano]
+          primary: title
+        fields:
+          - { name: title, label: "Título da produção", type: string, required: true, description: "Aparece nos cartões, no topo da página da produção e na busca." }
+          - { name: tipo, label: "Tipo de produção", type: select, options: { values: [Artigo, Capítulo, TCC, Dissertação, Videolivro] }, description: "Aparece no cartão (com um ícone), na faixa do topo e na ficha. Também vira filtro na lista de Produções." }
+          - { name: ano, label: "Ano de publicação", type: number, description: "Aparece em destaque no cartão e na ficha. Também vira filtro e define quais são as mais recentes." }
+          - { name: projeto, label: "Projeto ao qual pertence (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Aparece na ficha da produção, com link para o projeto. Escolha na lista; pode ficar vazio." }
+          - { name: autoria, label: "Quem escreveu (autoria)", type: string, description: "Aparece no cartão (até 2 linhas) e na ficha. Separe os nomes com ponto e vírgula. Ex.: Maria Silva; João Souza." }
+          - { name: resumo, label: "Resumo curto (só nos cartões)", type: text, description: "Aparece só nos cartões da produção (lista de Produções, página inicial e busca). O texto completo vai em 'Resumo completo'." }
+          - { name: body, label: "Resumo completo (texto da página)", type: rich-text, description: "Aparece na seção Resumo da página da produção." }
+          - { name: citacao, label: "Como citar (texto pronto para copiar)", type: text, description: "Aparece no bloco 'Como citar' da ficha, com o botão Copiar citação." }
+          - { name: palavras_chave, label: "Palavras-chave (uma por linha)", type: string, list: true, description: "Aparecem como etiquetas: as 3 primeiras no cartão e todas na página da produção." }
+          - { name: pdf, label: "Arquivo PDF para baixar", type: file, options: { media: documentos }, description: "Vira o botão Baixar PDF no fim da ficha da produção. Vazio = o botão não aparece." }
+          - name: en
+            label: English (versão em inglês)
+            type: object
+            description: Preencha só o que quiser mudar. O que ficar vazio aparece em português na versão em inglês.
+            fields:
+            - {name: title, label: Título da produção (em inglês), type: string, description: "Preencher faz a produção aparecer no site em inglês. Vazio = a produção não aparece em inglês."}
+            - {name: resumo, label: Resumo curto (em inglês), type: text, description: Vazio = aparece o texto em português.}
+            - {name: citacao, label: Como citar (em inglês), type: text, description: Vazio = aparece o texto em português.}
+            - {name: palavras_chave, label: Palavras-chave (em inglês), type: string, list: true, description: Vazio = aparece o texto em português.}
+            - name: pdf
+              label: Arquivo PDF para baixar
+              type: file
+              options: {media: documentos}
+              description: Vira o botão Baixar PDF no fim da ficha da produção. Vazio = o botão não aparece. Vazio = aparece o texto em português.
+            - {name: texto, label: Texto do resumo na página da produção (em inglês), type: text, description: Aceita Markdown. Vazio = aparece o texto em português.}
+
+  # =================================================================== NOTÍCIAS
+  - name: g-noticias
+    label: "5. Notícias"
+    type: group
+    items:
+      - name: noticias_textos
+        label: "Notícias: textos da página de lista"
+        type: file
+        path: _data/textos/noticias.yml
+        fields:
+          - { name: titulo, label: "Notícias: título da página", type: string, description: "Aparece na faixa colorida do topo da página Notícias." }
+          - { name: apresentacao, label: "Notícias: texto de apresentação", type: text, description: "Aparece abaixo do título, na faixa do topo da página Notícias." }
+      - name: noticias
+        label: "Notícias: adicionar, editar e apagar"
+        type: collection
+        path: _noticias
+        exclude: [README.md]
+        view:
+          fields: [title, date, categoria]
+          primary: title
+          sort: [date]
+        fields:
+          - { name: title, label: "Título da notícia", type: string, required: true, description: "Aparece na lista de notícias, na página inicial e no topo da página da notícia." }
+          - { name: date, label: "Data da notícia", type: date, description: "Aparece em cada linha da lista e define a ordem (a mais recente primeiro) e os filtros de ano e mês." }
+          - { name: categoria, label: "Categoria", type: select, options: { values: [Aviso, Evento, Publicação] }, description: "Aparece em cada linha da lista e vira filtro na página Notícias." }
+          - { name: imagem, label: "Imagem da notícia (opcional)", type: image, options: { media: imagens, path: imagens-novas/noticias, extensions: [jpg, jpeg, png, webp] }, description: "Aparece só na página da notícia, não na lista." }
+          - { name: imagem_alt, label: "Descrição da imagem [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+          - { name: resumo, label: "Resumo curto (aparece na lista)", type: text, description: "Aparece embaixo do título, na lista de notícias e na página inicial." }
+          - { name: body, label: "Texto da notícia", type: rich-text, description: "Aparece na página da notícia." }
+          - name: en
+            label: English (versão em inglês)
+            type: object
+            description: Preencha só o que quiser mudar. O que ficar vazio aparece em português na versão em inglês.
+            fields:
+            - {name: title, label: Título da notícia (em inglês), type: string, description: Vazio = aparece o texto em português.}
+            - {name: resumo, label: Resumo curto (em inglês), type: text, description: Vazio = aparece o texto em português.}
+            - name: imagem
+              label: Imagem da notícia (opcional)
+              type: image
+              options:
+                media: imagens
+                path: imagens-novas/noticias
+                extensions: [jpg, jpeg, png, webp]
+              description: Aparece só na página da notícia, não na lista. Vazio = aparece o texto em português.
+            - {name: imagem_alt, label: 'Descrição da imagem [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
+            - {name: texto, label: Texto da notícia (em inglês), type: text, description: Aceita Markdown. Vazio = aparece o texto em português.}
+
+  # =================================================================== CONTATO
+  - name: contato
+    label: "6. Contato (textos da página)"
+    type: file
+    path: _data/textos/contato.yml
+    fields:
+      - { name: titulo, label: "Contato: título da página", type: string, description: "Aparece na faixa colorida do topo da página Contato." }
+      - { name: canais_titulo, label: "Contato: título do bloco da esquerda", type: string, description: "Aparece na faixa laranja do bloco com Instagram, e-mail e endereço." }
+      - { name: apresentacao, label: "Contato: texto do bloco da esquerda", type: text, description: "Aparece dentro do bloco da esquerda, acima dos botões de contato." }
+      - { name: form_titulo, label: "Contato: título do formulário", type: string, description: "Aparece na faixa laranja do bloco do formulário, à direita." }
+      - { name: form_ajuda, label: "Contato: texto de ajuda embaixo do campo Mensagem", type: text, description: "Aparece em letra pequena, logo abaixo da caixa de mensagem do formulário." }
+
+  - name: acessibilidade_pagina
+    label: "7. Declaração de acessibilidade (texto da página)"
+    type: file
+    path: acessibilidade.md
+    fields:
+      - { name: title, label: "Título da página", type: string, description: "Aparece na faixa colorida do topo da página Acessibilidade." }
+      - { name: body, label: "Texto da declaração", type: rich-text, description: "Aparece na página Acessibilidade (link no rodapé). Descreve o que o site faz por acessibilidade e como relatar um problema." }
+
+  # =================================================================== EM TODAS AS PÁGINAS
+  - name: g-geral
+    label: "8. Em todas as páginas (menu, rodapé, contatos)"
+    type: group
+    items:
+      - name: interface
+        label: "Textos fixos do site (botões, rótulos e avisos)"
+        type: file
+        path: _data/textos/interface.yml
+        description: "São as palavras pequenas que aparecem em botões, filtros, ficha e avisos. Cada campo diz onde a palavra aparece."
+        fields:
+          - name: geral
+            label: "Em todo o site"
+            type: object
+            fields:
+              - { name: pular, label: "Link escondido \"pular\" (aparece ao apertar Tab no começo da página)", type: string }
+              - { name: logo_alt, label: "Descrição do logo (lida por leitores de tela)", type: string }
+              - { name: menu, label: "Botão que abre o menu no celular", type: string }
+              - { name: nav_principal, label: "Nome do menu para leitores de tela", type: string }
+              - { name: todos_projetos, label: "Primeiro item do submenu Projetos", type: string }
+              - { name: projetos_relacionados, label: "Leitor de tela: botão que abre os projetos de um projeto guarda-chuva", type: string }
+              - { name: busca_rapida, label: "Nome da busca do topo para leitores de tela", type: string }
+              - { name: buscar_acervo, label: "Rótulo da busca do topo (lido por leitores de tela)", type: string }
+              - { name: buscar, label: "Palavra \"Buscar\" (busca do topo, filtros e botão da página Busca)", type: string }
+              - { name: acessibilidade, label: "Botão do painel de acessibilidade, no topo (e link do rodapé)", type: string }
+              - { name: fechar, label: "Botão X de todas as janelas", type: string }
+              - { name: outra_guia, label: "Aviso lido por leitores de tela em links externos", type: string }
+              - { name: voltar_topo, label: "Botão redondo que volta ao topo (e sua dica)", type: string }
+              - { name: ano, label: "Palavra \"Ano\" lida por leitores de tela antes do ano", type: string }
+              - { name: voce_esta_em, label: "Nome da trilha de navegação no topo (leitores de tela)", type: string }
+              - { name: inicio, label: "Primeiro item da trilha de navegação", type: string }
+              - { name: ir_contato, label: "Botão no fim da Declaração de acessibilidade", type: string }
+              - { name: baixar_pdf, label: "Botão de PDF (projeto e produção)", type: string }
+              - { name: ver_todas, label: "Botão \"Ver todas\" (notícias e produções, página inicial)", type: string }
+              - { name: ver_todos, label: "Botão \"Ver todos\" (projetos, página inicial)", type: string }
+              - { name: email, label: "Título da janela de e-mail (e campo do formulário de Contato)", type: string }
+              - { name: as_noticias, label: "Complemento escondido de \"Ver todas\" na página inicial (leitores de tela)", type: string }
+              - { name: idioma_rotulo, label: "Nome do seletor de idioma (leitores de tela)", type: string }
+              - { name: trocar_idioma, label: "Aviso do seletor de idioma", type: string }
+              - { name: pt_nome, label: "Nome \"Português\" (dica do botão PT)", type: string }
+              - { name: en_nome, label: "Nome \"English\" (dica do botão EN)", type: string }
+          - name: painel
+            label: "Painel de acessibilidade (botão no topo)"
+            type: object
+            fields:
+              - { name: titulo, label: "Título do painel de acessibilidade", type: string }
+              - { name: intro, label: "Frase de abertura do painel", type: string }
+              - { name: tamanho, label: "Título do controle de tamanho do texto", type: string }
+              - { name: diminuir, label: "Nome do botão A− (leitores de tela)", type: string }
+              - { name: aumentar, label: "Nome do botão A+ (leitores de tela)", type: string }
+              - { name: escuro, label: "Opção do painel: nome", type: string }
+              - { name: escuro_ajuda, label: "Opção Tema escuro: explicação", type: string }
+              - { name: fonte, label: "Opção do painel: nome", type: string }
+              - { name: fonte_ajuda, label: "Opção Fonte de leitura: explicação", type: string }
+              - { name: contraste, label: "Opção do painel: nome", type: string }
+              - { name: contraste_ajuda, label: "Opção Mais contraste: explicação", type: string }
+              - { name: espaco, label: "Opção do painel: nome", type: string }
+              - { name: espaco_ajuda, label: "Opção Leitura confortável: explicação", type: string }
+              - { name: movimento, label: "Opção do painel: nome", type: string }
+              - { name: movimento_ajuda, label: "Opção Menos movimento: explicação", type: string }
+              - { name: restaurar, label: "Botão que volta tudo ao padrão", type: string }
+          - name: rodape
+            label: "Rodapé"
+            type: object
+            fields:
+              - { name: redes, label: "Nome do grupo de botões de redes sociais (leitores de tela)", type: string }
+              - { name: arquivo_projetos, label: "Link no topo da coluna de projetos", type: string }
+              - { name: producoes, label: "Link do rodapé", type: string }
+              - { name: noticias, label: "Link do rodapé", type: string }
+              - { name: equipe, label: "Link do rodapé (leva a Membros)", type: string }
+              - { name: contato, label: "Link do rodapé", type: string }
+          - name: inicio
+            label: "Página inicial"
+            type: object
+            fields:
+              - { name: ultimas, label: "Título escondido da lista de notícias (leitores de tela)", type: string }
+          - name: carrossel
+            label: "Carrossel da página inicial"
+            type: object
+            fields:
+              - { name: nome, label: "Nome do carrossel (leitores de tela)", type: string }
+              - { name: slides, label: "Instrução do carrossel (leitores de tela)", type: string }
+              - { name: de, label: "Palavra entre o número e o total (\"1 de 3\"), leitores de tela", type: string }
+              - { name: anterior, label: "Botão do carrossel", type: string }
+              - { name: proximo, label: "Botão do carrossel", type: string }
+              - { name: ir_slide, label: "Nome das bolinhas do carrossel (leitores de tela)", type: string }
+              - { name: padrao, label: "Nome padrão do carrossel (leitores de tela)", type: string }
+          - name: projetos
+            label: "Projetos (cartão, ficha e página)"
+            type: object
+            fields:
+              - { name: conhecer, label: "Rodapé do cartão de projeto", type: string }
+              - { name: versao_texto, label: "Nome do seletor PP | LLA (leitores de tela)", type: string }
+              - { name: pp, label: "Nome da versão PP (seletor e janela de ajuda)", type: string }
+              - { name: lla, label: "Nome da versão LLA (seletor e janela de ajuda)", type: string }
+              - { name: ficha, label: "Título do quadro azul ao lado do texto", type: string }
+              - { name: situacao, label: "Palavra lida por leitores de tela antes da situação", type: string }
+              - { name: faz_parte, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: coordenacao, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: parceria, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: financiamento, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: formato, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: publico, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: objetivo, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: recorte, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: aplicacao, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: outras, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: temas, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: sobre, label: "Título da caixa de texto do projeto", type: string }
+              - { name: galeria, label: "Título da seção de fotos", type: string }
+              - { name: video, label: "Título da seção de vídeo", type: string }
+              - { name: equipe, label: "Título da seção de equipe", type: string }
+              - { name: versoes, label: "Título da janelinha que explica PP e LLA", type: string }
+              - { name: e_versao, label: "Frase da janelinha que explica PP e LLA", type: string }
+              - { name: galeria_rotulo, label: "Nome da galeria do projeto (leitores de tela)", type: string }
+              - { name: video_de, label: "Leitor de tela: \"Vídeo do projeto\" (antes do nome)", type: string }
+              - { name: versao_em, label: "Leitor de tela: \"versão em\" (selo PP/LLA)", type: string }
+              - { name: abrir_versoes, label: "Leitor de tela: \"Abrir explicação das versões\"", type: string }
+          - name: producoes
+            label: "Produções (cartão, página e citação)"
+            type: object
+            fields:
+              - { name: ler, label: "Rodapé do cartão de produção", type: string }
+              - { name: resumo, label: "Título da seção do resumo", type: string }
+              - { name: palavras, label: "Título da seção de palavras-chave", type: string }
+              - { name: ficha, label: "Título do quadro ao lado do texto", type: string }
+              - { name: projeto, label: "Nome do campo na ficha", type: string }
+              - { name: autoria, label: "Nome do campo na ficha", type: string }
+              - { name: como_citar, label: "Título do bloco de citação", type: string }
+              - { name: copiar, label: "Botão do bloco de citação", type: string }
+              - { name: formatos_ajuda, label: "Frase acima dos botões BibTeX e RIS", type: string }
+              - { name: bibtex, label: "Botão do bloco de citação", type: string }
+              - { name: ris, label: "Botão do bloco de citação", type: string }
+              - { name: tcc_nome, label: "Nome do TCC no arquivo BibTeX", type: string }
+          - name: noticias
+            label: "Notícias"
+            type: object
+            fields:
+              - { name: ver_todas, label: "Link no fim da página de uma notícia", type: string }
+          - name: membros
+            label: "Membros"
+            type: object
+            fields:
+              - { name: ver_perfil, label: "Botão + do cartão do membro (dica e leitores de tela)", type: string }
+              - { name: areas, label: "Rótulo no cartão da orientadora", type: string }
+              - { name: copiar_email, label: "Botão da janela de e-mail", type: string }
+              - { name: escrever_email, label: "Botão da janela de e-mail", type: string }
+              - { name: projetos_lista, label: "Janela do perfil: título \"Projetos\"", type: string }
+              - { name: producoes_lista, label: "Janela do perfil: título \"Produções\"", type: string }
+              - { name: perfil_vazio, label: "Janela do perfil: aviso quando a pessoa não tem projetos nem produções", type: string }
+              - { name: email_de, label: "Leitor de tela: \"E-mail de\" (antes do nome)", type: string }
+              - { name: lattes_de, label: "Leitor de tela: \"Currículo Lattes de\" (antes do nome)", type: string }
+              - { name: linkedin_de, label: "Leitor de tela: \"LinkedIn de\" (antes do nome)", type: string }
+              - { name: email, label: "Palavra \"E-mail\" (ícone de contato)", type: string }
+          - name: sobre
+            label: "Quem somos"
+            type: object
+            fields:
+              - { name: fale, label: "Botão do bloco final de Quem somos", type: string }
+              - { name: pagina_contato, label: "Texto pequeno do botão acima", type: string }
+              - { name: galeria_rotulo, label: "Nome da galeria de Quem somos (leitores de tela)", type: string }
+          - name: contato
+            label: "Formulário de Contato"
+            type: object
+            fields:
+              - { name: nome, label: "Campo do formulário", type: string }
+              - { name: assunto, label: "Campo do formulário", type: string }
+              - { name: escolha_assunto, label: "Primeira opção da lista Assunto", type: string }
+              - { name: mensagem, label: "Campo do formulário", type: string }
+              - { name: enviar, label: "Botão do formulário", type: string }
+          - name: filtros
+            label: "Filtros e buscas das listas"
+            type: object
+            fields:
+              - { name: proj_nome, label: "Nome do quadro de filtros (leitores de tela)", type: string }
+              - { name: proj_titulo, label: "Título do quadro de filtros (celular)", type: string }
+              - { name: proj_ajuda, label: "Frase no quadro de filtros de Projetos", type: string }
+              - { name: proj_dica, label: "Texto de dica do campo de busca de Projetos", type: string }
+              - { name: proj_status, label: "Grupo de filtros de Projetos", type: string }
+              - { name: proj_temas, label: "Grupo de filtros de Projetos", type: string }
+              - { name: limpar, label: "Botão dos filtros (Projetos, Produções e Notícias)", type: string }
+              - { name: proj_lista, label: "Título da lista (leitores de tela)", type: string }
+              - { name: proj_vazio, label: "Aviso quando os filtros não acham nada", type: string }
+              - { name: prod_nome, label: "Nome do quadro de filtros (leitores de tela)", type: string }
+              - { name: prod_titulo, label: "Título do quadro de filtros (celular)", type: string }
+              - { name: prod_ajuda, label: "Frase no quadro de filtros de Produções", type: string }
+              - { name: prod_dica, label: "Texto de dica do campo de busca de Produções", type: string }
+              - { name: prod_tipo, label: "Grupo de filtros de Produções", type: string }
+              - { name: prod_lista, label: "Título da lista (leitores de tela)", type: string }
+              - { name: prod_vazio, label: "Aviso quando os filtros não acham nada", type: string }
+              - { name: not_nome, label: "Nome do quadro de filtros (leitores de tela)", type: string }
+              - { name: not_titulo, label: "Título do quadro de filtros (celular)", type: string }
+              - { name: not_ajuda, label: "Frase no quadro de filtros de Notícias", type: string }
+              - { name: not_dica, label: "Texto de dica do campo de busca de Notícias", type: string }
+              - { name: not_categoria, label: "Grupo de filtros de Notícias", type: string }
+              - { name: not_mes, label: "Grupo de filtros de Notícias", type: string }
+              - { name: not_lista, label: "Título da lista (leitores de tela)", type: string }
+              - { name: not_vazio, label: "Aviso quando os filtros não acham nada", type: string }
+              - { name: proj_unidade, label: "Contagem na lista de projetos (depois do número)", type: string }
+              - { name: prod_unidade, label: "Contagem na lista de produções (depois do número)", type: string }
+              - { name: not_unidade, label: "Contagem na lista de notícias (depois do número)", type: string }
+          - name: busca
+            label: "Página Busca"
+            type: object
+            fields:
+              - { name: nome, label: "Nome do formulário de busca (leitores de tela)", type: string }
+              - { name: rotulo, label: "Rótulo do campo de busca da página Busca", type: string }
+              - { name: sem_js_a, label: "Aviso sem JavaScript: começo da frase", type: string }
+              - { name: sem_js_b, label: "Aviso sem JavaScript: palavra entre os dois links (\"e\")", type: string }
+              - { name: projetos, label: "Aviso sem JavaScript: palavra \"projetos\" (link)", type: string }
+              - { name: producoes, label: "Aviso sem JavaScript: palavra \"produções\" (link)", type: string }
+              - { name: tipo_projeto, label: "Resultado da busca: tipo \"Projeto\"", type: string }
+              - { name: tipo_noticia, label: "Resultado da busca: tipo \"Notícia\"", type: string }
+          - name: galeria
+            label: "Galeria de fotos ampliada"
+            type: object
+            fields:
+              - { name: ampliar, label: "Nome da miniatura (leitores de tela)", type: string }
+              - { name: ampliada, label: "Título da janela da foto ampliada (leitores de tela)", type: string }
+              - { name: anterior, label: "Seta da foto ampliada (leitores de tela)", type: string }
+              - { name: proxima, label: "Seta da foto ampliada (leitores de tela)", type: string }
+          - name: video
+            label: "Vídeo"
+            type: object
+            fields:
+              - { name: carregar, label: "Botão que carrega o vídeo do YouTube", type: string }
+              - { name: assistir, label: "Link para quem não usa JavaScript", type: string }
+              - { name: aviso, label: "Aviso abaixo do botão", type: string }
+
+          - name: paginas
+            label: "Nomes das páginas (título da aba do navegador)"
+            type: object
+            fields:
+              - { name: inicio, label: "Nome da página Início", type: string }
+              - { name: quem_somos, label: "Nome da página Quem somos", type: string }
+              - { name: membros, label: "Nome da página Membros", type: string }
+              - { name: projetos, label: "Nome da página Projetos", type: string }
+              - { name: producoes, label: "Nome da página Produções", type: string }
+              - { name: noticias, label: "Nome da página Notícias", type: string }
+              - { name: contato, label: "Nome da página Contato", type: string }
+              - { name: busca, label: "Nome da página Busca", type: string }
+              - { name: acessibilidade, label: "Nome da página Declaração de acessibilidade", type: string }
+              - { name: erro, label: "Nome da página Página não encontrada", type: string }
+          - name: datas
+            label: "Datas (nomes dos meses e formato)"
+            type: object
+            fields:
+              - { name: formato, label: "Formato da data (%d = dia, %m = mês, %Y = ano, %B = mês por extenso, %-d = dia sem zero)", type: string }
+              - { name: meses_curtos, label: "Meses abreviados (12, em ordem)", type: string, list: true }
+              - { name: meses, label: "Meses por extenso (12, em ordem)", type: string, list: true }
+          - name: js
+            label: "Avisos do site que mudam na tela (feitos por JavaScript)"
+            type: object
+            description: "Use {n} e {total} onde o número deve aparecer. Não apague as chaves."
+            fields:
+              - { name: video_padrao, label: "Nome padrão do vídeo", type: string }
+              - { name: busca_falha, label: "Busca: erro ao carregar", type: string }
+              - { name: busca_achados, label: "Busca: resultados encontrados", type: string }
+              - { name: busca_nenhum, label: "Busca: nenhum resultado", type: string }
+              - { name: email_copiado, label: "E-mail copiado", type: string }
+              - { name: email_falha, label: "E-mail: não foi possível copiar", type: string }
+              - { name: form_demo, label: "Formulário demonstrativo", type: string }
+              - { name: form_enviando, label: "Formulário: enviando", type: string }
+              - { name: form_enviado, label: "Formulário: mensagem enviada", type: string }
+              - { name: form_falha, label: "Formulário: erro ao enviar", type: string }
+              - { name: citacao_rotulo_ok, label: "Botão depois de copiar a citação", type: string }
+              - { name: citacao_aviso_ok, label: "Aviso falado ao copiar a citação", type: string }
+              - { name: citacao_falha, label: "Citação: não foi possível copiar", type: string }
+              - { name: slide_x_de_y, label: "Carrossel: \"Slide X de Y\"", type: string }
+      - name: geral
+        label: "Contatos, redes sociais e rodapé"
+        type: file
+        path: _data/geral.yml
+        fields:
+          - { name: descricao, label: "Descrição do site (para buscadores)", type: text, description: "Não aparece na tela: é o texto que o Google mostra embaixo do nome do site nos resultados de busca." }
+          - { name: formulario_url, label: "Endereço do formulário (Formspree)", type: string, description: "Não mude, a não ser que troque o serviço de formulário." }
+          - name: redes
+            label: "Redes sociais (só aparecem as preenchidas)"
+            type: object
+            fields:
+              - { name: instagram, label: "Endereço do Instagram", type: string, description: "Vira o botão Instagram no rodapé, em Quem somos e em Contato. Vazio = o botão some." }
+              - { name: youtube, label: "Endereço do YouTube", type: string, description: "Vira o botão YouTube no rodapé. Vazio = o botão some." }
+          - name: contato
+            label: "Canais de contato"
+            type: object
+            fields:
+              - { name: email, label: "E-mail do grupo", type: string, description: "Aparece como botão no bloco de canais da página Contato. Vazio = some." }
+              - { name: endereco, label: "Endereço físico (opcional)", type: string, description: "Aparece como botão no bloco de canais da página Contato. Vazio = some." }
+              - { name: assuntos, label: "Opções da lista 'Assunto' do formulário (uma por linha)", type: string, list: true, description: "Aparecem na lista 'Assunto' do formulário da página Contato e no título do e-mail que chega. Vazio = o campo some." }
+          - name: rodape
+            label: "Rodapé"
+            type: object
+            fields:
+              - { name: sobre, label: "Rodapé: frase de apresentação", type: text, description: "Aparece no rodapé escuro, no alto da primeira coluna." }
+              - { name: complemento, label: "Rodapé: segundo texto", type: text, description: "Aparece no rodapé, abaixo da frase de apresentação." }
+              - { name: assinatura, label: "Rodapé: linha final (assinatura)", type: string, description: "Aparece na última linha do rodapé, em letra pequena." }
+              - { name: projetos_titulo, label: "Rodapé: título da coluna de projetos", type: string, description: "Aparece no rodapé, acima da lista de projetos." }
+              - { name: acesso_titulo, label: "Rodapé: título da coluna de acesso rápido", type: string, description: "Aparece no rodapé, acima dos links Produções, Notícias, Equipe e Contato." }
+              - { name: apoio_titulo, label: "Título da faixa de apoio", type: string, description: "Aparece acima dos logos de apoio, no rodapé e em Quem somos. A faixa só aparece se houver instituições cadastradas." }
+      - name: apoio
+        label: "Instituições que apoiam o grupo"
+        type: file
+        path: _data/apoio.yml
+        list: true
+        fields:
+          - { name: nome, label: "Nome da instituição", type: string, description: "Não aparece na tela: é o texto lido por leitores de tela para o logo." }
+          - { name: imagem, label: "Logo da instituição", type: image, options: { media: imagens, path: imagens-novas/apoio, extensions: [jpg, jpeg, png, webp] }, description: "Aparece na faixa de apoio do rodapé e de Quem somos, sobre uma caixinha branca." }
+          - { name: url, label: "Site da instituição (endereço)", type: string, description: "O logo vira um link para este endereço." }
+      - name: menu
+        label: "Menu do site (nomes dos itens)"
+        type: file
+        path: _data/navegacao.yml
+        list: true
+        fields:
+          - { name: titulo, label: "Nome que aparece no menu", type: string, description: "Aparece no menu do topo do site, em todas as páginas." }
+          - { name: url, label: "Endereço da página (não mexa)", type: string , hidden: true }
+          - { name: tema, label: "Cor da página (não mexa)", type: string , hidden: true }
+          - { name: secao, label: "Endereços que marcam o item (não mexa)", type: string, list: true , hidden: true }
+          - { name: auto, label: "Lista automática (não mexa)", type: string , hidden: true }
+          - name: filhos
+            label: "Itens do submenu"
+            type: object
+            list: true
+            fields:
+              - { name: titulo, label: "Nome do item", type: string }
+              - { name: url, label: "Endereço da página (não mexa)", type: string , hidden: true }
+              - { name: tema, label: "Cor da página (não mexa)", type: string , hidden: true }
+      - name: erro
+        label: "Página 'não encontrada' (erro 404)"
+        type: file
+        path: _data/textos/erro.yml
+        fields:
+          - { name: texto, label: "Mensagem da página 'não encontrada'", type: text, description: "Aparece no meio da página que abre quando o endereço não existe." }
+          - { name: botao, label: "Texto do botão da página 'não encontrada'", type: string, description: "É o botão que leva de volta ao início." }
+
+# Conferido em 07/12 (1)
+
+  # =================================================================== ENGLISH
+  - name: g-ingles
+    label: 9. English (traduções)
+    type: group
+    items:
+    - name: en_interface
+      label: English 1. Textos fixos do site (botões, filtros, rodapé, avisos)
+      type: file
+      path: _data/ingles/textos/interface.yml
+      fields:
+      - name: geral
+        label: Em todo o site
+        type: object
+        fields:
+        - {name: pular, label: Link escondido "pular" (aparece ao apertar Tab no começo da página), type: string, description: Vazio = aparece o texto em português.}
+        - {name: logo_alt, label: Descrição do logo (lida por leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: menu, label: Botão que abre o menu no celular, type: string, description: Vazio = aparece o texto em português.}
+        - {name: nav_principal, label: Nome do menu para leitores de tela, type: string, description: Vazio = aparece o texto em português.}
+        - {name: todos_projetos, label: Primeiro item do submenu Projetos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: projetos_relacionados, label: 'Leitor de tela: botão que abre os projetos de um projeto guarda-chuva', type: string, description: Vazio = aparece o texto em português.}
+        - {name: busca_rapida, label: Nome da busca do topo para leitores de tela, type: string, description: Vazio = aparece o texto em português.}
+        - {name: buscar_acervo, label: Rótulo da busca do topo (lido por leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: buscar, label: 'Palavra "Buscar" (busca do topo, filtros e botão da página Busca)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: acessibilidade, label: 'Botão do painel de acessibilidade, no topo (e link do rodapé)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: fechar, label: Botão X de todas as janelas, type: string, description: Vazio = aparece o texto em português.}
+        - {name: outra_guia, label: Aviso lido por leitores de tela em links externos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: voltar_topo, label: Botão redondo que volta ao topo (e sua dica), type: string, description: Vazio = aparece o texto em português.}
+        - {name: ano, label: Palavra "Ano" lida por leitores de tela antes do ano, type: string, description: Vazio = aparece o texto em português.}
+        - {name: voce_esta_em, label: Nome da trilha de navegação no topo (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: inicio, label: Primeiro item da trilha de navegação, type: string, description: Vazio = aparece o texto em português.}
+        - {name: ir_contato, label: Botão no fim da Declaração de acessibilidade, type: string, description: Vazio = aparece o texto em português.}
+        - {name: baixar_pdf, label: Botão de PDF (projeto e produção), type: string, description: Vazio = aparece o texto em português.}
+        - {name: ver_todas, label: 'Botão "Ver todas" (notícias e produções, página inicial)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: ver_todos, label: 'Botão "Ver todos" (projetos, página inicial)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: email, label: Título da janela de e-mail (e campo do formulário de Contato), type: string, description: Vazio = aparece o texto em português.}
+        - {name: as_noticias, label: Complemento escondido de "Ver todas" na página inicial (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: idioma_rotulo, label: Nome do seletor de idioma (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: trocar_idioma, label: Aviso do seletor de idioma, type: string, description: Vazio = aparece o texto em português.}
+        - {name: pt_nome, label: Nome "Português" (dica do botão PT), type: string, description: Vazio = aparece o texto em português.}
+        - {name: en_nome, label: Nome "English" (dica do botão EN), type: string, description: Vazio = aparece o texto em português.}
+      - name: painel
+        label: Painel de acessibilidade (botão no topo)
+        type: object
+        fields:
+        - {name: titulo, label: Título do painel de acessibilidade, type: string, description: Vazio = aparece o texto em português.}
+        - {name: intro, label: Frase de abertura do painel, type: string, description: Vazio = aparece o texto em português.}
+        - {name: tamanho, label: Título do controle de tamanho do texto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: diminuir, label: Nome do botão A− (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: aumentar, label: Nome do botão A+ (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: escuro, label: 'Opção do painel: nome', type: string, description: Vazio = aparece o texto em português.}
+        - {name: escuro_ajuda, label: 'Opção Tema escuro: explicação', type: string, description: Vazio = aparece o texto em português.}
+        - {name: fonte, label: 'Opção do painel: nome', type: string, description: Vazio = aparece o texto em português.}
+        - {name: fonte_ajuda, label: 'Opção Fonte de leitura: explicação', type: string, description: Vazio = aparece o texto em português.}
+        - {name: contraste, label: 'Opção do painel: nome', type: string, description: Vazio = aparece o texto em português.}
+        - {name: contraste_ajuda, label: 'Opção Mais contraste: explicação', type: string, description: Vazio = aparece o texto em português.}
+        - {name: espaco, label: 'Opção do painel: nome', type: string, description: Vazio = aparece o texto em português.}
+        - {name: espaco_ajuda, label: 'Opção Leitura confortável: explicação', type: string, description: Vazio = aparece o texto em português.}
+        - {name: movimento, label: 'Opção do painel: nome', type: string, description: Vazio = aparece o texto em português.}
+        - {name: movimento_ajuda, label: 'Opção Menos movimento: explicação', type: string, description: Vazio = aparece o texto em português.}
+        - {name: restaurar, label: Botão que volta tudo ao padrão, type: string, description: Vazio = aparece o texto em português.}
+      - name: rodape
+        label: Rodapé
+        type: object
+        fields:
+        - {name: redes, label: Nome do grupo de botões de redes sociais (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: arquivo_projetos, label: Link no topo da coluna de projetos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: producoes, label: Link do rodapé, type: string, description: Vazio = aparece o texto em português.}
+        - {name: noticias, label: Link do rodapé, type: string, description: Vazio = aparece o texto em português.}
+        - {name: equipe, label: Link do rodapé (leva a Membros), type: string, description: Vazio = aparece o texto em português.}
+        - {name: contato, label: Link do rodapé, type: string, description: Vazio = aparece o texto em português.}
+      - name: inicio
+        label: Página inicial
+        type: object
+        fields:
+        - {name: ultimas, label: Título escondido da lista de notícias (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+      - name: carrossel
+        label: Carrossel da página inicial
+        type: object
+        fields:
+        - {name: nome, label: Nome do carrossel (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: slides, label: Instrução do carrossel (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: de, label: 'Palavra entre o número e o total ("1 de 3"), leitores de tela', type: string, description: Vazio = aparece o texto em português.}
+        - {name: anterior, label: Botão do carrossel, type: string, description: Vazio = aparece o texto em português.}
+        - {name: proximo, label: Botão do carrossel, type: string, description: Vazio = aparece o texto em português.}
+        - {name: ir_slide, label: Nome das bolinhas do carrossel (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: padrao, label: Nome padrão do carrossel (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+      - name: projetos
+        label: Projetos (cartão, ficha e página)
+        type: object
+        fields:
+        - {name: conhecer, label: Rodapé do cartão de projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: versao_texto, label: Nome do seletor PP | LLA (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: pp, label: Nome da versão PP (seletor e janela de ajuda), type: string, description: Vazio = aparece o texto em português.}
+        - {name: lla, label: Nome da versão LLA (seletor e janela de ajuda), type: string, description: Vazio = aparece o texto em português.}
+        - {name: ficha, label: Título do quadro azul ao lado do texto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: situacao, label: Palavra lida por leitores de tela antes da situação, type: string, description: Vazio = aparece o texto em português.}
+        - {name: faz_parte, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: coordenacao, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: parceria, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: financiamento, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: formato, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: publico, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: objetivo, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: recorte, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: aplicacao, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: outras, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: temas, label: Nome do campo na ficha do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: sobre, label: Título da caixa de texto do projeto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: galeria, label: Título da seção de fotos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: video, label: Título da seção de vídeo, type: string, description: Vazio = aparece o texto em português.}
+        - {name: equipe, label: Título da seção de equipe, type: string, description: Vazio = aparece o texto em português.}
+        - {name: versoes, label: Título da janelinha que explica PP e LLA, type: string, description: Vazio = aparece o texto em português.}
+        - {name: e_versao, label: Frase da janelinha que explica PP e LLA, type: string, description: Vazio = aparece o texto em português.}
+        - {name: galeria_rotulo, label: Nome da galeria do projeto (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: video_de, label: 'Leitor de tela: "Vídeo do projeto" (antes do nome)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: versao_em, label: 'Leitor de tela: "versão em" (selo PP/LLA)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: abrir_versoes, label: 'Leitor de tela: "Abrir explicação das versões"', type: string, description: Vazio = aparece o texto em português.}
+      - name: producoes
+        label: Produções (cartão, página e citação)
+        type: object
+        fields:
+        - {name: ler, label: Rodapé do cartão de produção, type: string, description: Vazio = aparece o texto em português.}
+        - {name: resumo, label: Título da seção do resumo, type: string, description: Vazio = aparece o texto em português.}
+        - {name: palavras, label: Título da seção de palavras-chave, type: string, description: Vazio = aparece o texto em português.}
+        - {name: ficha, label: Título do quadro ao lado do texto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: projeto, label: Nome do campo na ficha, type: string, description: Vazio = aparece o texto em português.}
+        - {name: autoria, label: Nome do campo na ficha, type: string, description: Vazio = aparece o texto em português.}
+        - {name: como_citar, label: Título do bloco de citação, type: string, description: Vazio = aparece o texto em português.}
+        - {name: copiar, label: Botão do bloco de citação, type: string, description: Vazio = aparece o texto em português.}
+        - {name: formatos_ajuda, label: Frase acima dos botões BibTeX e RIS, type: string, description: Vazio = aparece o texto em português.}
+        - {name: bibtex, label: Botão do bloco de citação, type: string, description: Vazio = aparece o texto em português.}
+        - {name: ris, label: Botão do bloco de citação, type: string, description: Vazio = aparece o texto em português.}
+        - {name: tcc_nome, label: Nome do TCC no arquivo BibTeX, type: string, description: Vazio = aparece o texto em português.}
+      - name: noticias
+        label: Notícias
+        type: object
+        fields:
+        - {name: ver_todas, label: Link no fim da página de uma notícia, type: string, description: Vazio = aparece o texto em português.}
+      - name: membros
+        label: Membros
+        type: object
+        fields:
+        - {name: ver_perfil, label: Botão + do cartão do membro (dica e leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: areas, label: Rótulo no cartão da orientadora, type: string, description: Vazio = aparece o texto em português.}
+        - {name: copiar_email, label: Botão da janela de e-mail, type: string, description: Vazio = aparece o texto em português.}
+        - {name: escrever_email, label: Botão da janela de e-mail, type: string, description: Vazio = aparece o texto em português.}
+        - {name: projetos_lista, label: 'Janela do perfil: título "Projetos"', type: string, description: Vazio = aparece o texto em português.}
+        - {name: producoes_lista, label: 'Janela do perfil: título "Produções"', type: string, description: Vazio = aparece o texto em português.}
+        - {name: perfil_vazio, label: 'Janela do perfil: aviso quando a pessoa não tem projetos nem produções', type: string, description: Vazio = aparece o texto em português.}
+        - {name: email_de, label: 'Leitor de tela: "E-mail de" (antes do nome)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: lattes_de, label: 'Leitor de tela: "Currículo Lattes de" (antes do nome)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: linkedin_de, label: 'Leitor de tela: "LinkedIn de" (antes do nome)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: email, label: Palavra "E-mail" (ícone de contato), type: string, description: Vazio = aparece o texto em português.}
+      - name: sobre
+        label: Quem somos
+        type: object
+        fields:
+        - {name: fale, label: Botão do bloco final de Quem somos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: pagina_contato, label: Texto pequeno do botão acima, type: string, description: Vazio = aparece o texto em português.}
+        - {name: galeria_rotulo, label: Nome da galeria de Quem somos (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+      - name: contato
+        label: Formulário de Contato
+        type: object
+        fields:
+        - {name: nome, label: Campo do formulário, type: string, description: Vazio = aparece o texto em português.}
+        - {name: assunto, label: Campo do formulário, type: string, description: Vazio = aparece o texto em português.}
+        - {name: escolha_assunto, label: Primeira opção da lista Assunto, type: string, description: Vazio = aparece o texto em português.}
+        - {name: mensagem, label: Campo do formulário, type: string, description: Vazio = aparece o texto em português.}
+        - {name: enviar, label: Botão do formulário, type: string, description: Vazio = aparece o texto em português.}
+      - name: filtros
+        label: Filtros e buscas das listas
+        type: object
+        fields:
+        - {name: proj_nome, label: Nome do quadro de filtros (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: proj_titulo, label: Título do quadro de filtros (celular), type: string, description: Vazio = aparece o texto em português.}
+        - {name: proj_ajuda, label: Frase no quadro de filtros de Projetos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: proj_dica, label: Texto de dica do campo de busca de Projetos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: proj_status, label: Grupo de filtros de Projetos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: proj_temas, label: Grupo de filtros de Projetos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: limpar, label: 'Botão dos filtros (Projetos, Produções e Notícias)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: proj_lista, label: Título da lista (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: proj_vazio, label: Aviso quando os filtros não acham nada, type: string, description: Vazio = aparece o texto em português.}
+        - {name: prod_nome, label: Nome do quadro de filtros (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: prod_titulo, label: Título do quadro de filtros (celular), type: string, description: Vazio = aparece o texto em português.}
+        - {name: prod_ajuda, label: Frase no quadro de filtros de Produções, type: string, description: Vazio = aparece o texto em português.}
+        - {name: prod_dica, label: Texto de dica do campo de busca de Produções, type: string, description: Vazio = aparece o texto em português.}
+        - {name: prod_tipo, label: Grupo de filtros de Produções, type: string, description: Vazio = aparece o texto em português.}
+        - {name: prod_lista, label: Título da lista (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: prod_vazio, label: Aviso quando os filtros não acham nada, type: string, description: Vazio = aparece o texto em português.}
+        - {name: not_nome, label: Nome do quadro de filtros (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: not_titulo, label: Título do quadro de filtros (celular), type: string, description: Vazio = aparece o texto em português.}
+        - {name: not_ajuda, label: Frase no quadro de filtros de Notícias, type: string, description: Vazio = aparece o texto em português.}
+        - {name: not_dica, label: Texto de dica do campo de busca de Notícias, type: string, description: Vazio = aparece o texto em português.}
+        - {name: not_categoria, label: Grupo de filtros de Notícias, type: string, description: Vazio = aparece o texto em português.}
+        - {name: not_mes, label: Grupo de filtros de Notícias, type: string, description: Vazio = aparece o texto em português.}
+        - {name: not_lista, label: Título da lista (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: not_vazio, label: Aviso quando os filtros não acham nada, type: string, description: Vazio = aparece o texto em português.}
+        - {name: proj_unidade, label: Contagem na lista de projetos (depois do número), type: string, description: Vazio = aparece o texto em português.}
+        - {name: prod_unidade, label: Contagem na lista de produções (depois do número), type: string, description: Vazio = aparece o texto em português.}
+        - {name: not_unidade, label: Contagem na lista de notícias (depois do número), type: string, description: Vazio = aparece o texto em português.}
+      - name: busca
+        label: Página Busca
+        type: object
+        fields:
+        - {name: nome, label: Nome do formulário de busca (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: rotulo, label: Rótulo do campo de busca da página Busca, type: string, description: Vazio = aparece o texto em português.}
+        - {name: sem_js_a, label: 'Aviso sem JavaScript: começo da frase', type: string, description: Vazio = aparece o texto em português.}
+        - {name: sem_js_b, label: 'Aviso sem JavaScript: palavra entre os dois links ("e")', type: string, description: Vazio = aparece o texto em português.}
+        - {name: projetos, label: 'Aviso sem JavaScript: palavra "projetos" (link)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: producoes, label: 'Aviso sem JavaScript: palavra "produções" (link)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: tipo_projeto, label: 'Resultado da busca: tipo "Projeto"', type: string, description: Vazio = aparece o texto em português.}
+        - {name: tipo_noticia, label: 'Resultado da busca: tipo "Notícia"', type: string, description: Vazio = aparece o texto em português.}
+      - name: galeria
+        label: Galeria de fotos ampliada
+        type: object
+        fields:
+        - {name: ampliar, label: Nome da miniatura (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: ampliada, label: Título da janela da foto ampliada (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: anterior, label: Seta da foto ampliada (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+        - {name: proxima, label: Seta da foto ampliada (leitores de tela), type: string, description: Vazio = aparece o texto em português.}
+      - name: video
+        label: Vídeo
+        type: object
+        fields:
+        - {name: carregar, label: Botão que carrega o vídeo do YouTube, type: string, description: Vazio = aparece o texto em português.}
+        - {name: assistir, label: Link para quem não usa JavaScript, type: string, description: Vazio = aparece o texto em português.}
+        - {name: aviso, label: Aviso abaixo do botão, type: string, description: Vazio = aparece o texto em português.}
+      - name: paginas
+        label: Nomes das páginas (título da aba do navegador)
+        type: object
+        fields:
+        - {name: inicio, label: Nome da página Início, type: string, description: Vazio = aparece o texto em português.}
+        - {name: quem_somos, label: Nome da página Quem somos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: membros, label: Nome da página Membros, type: string, description: Vazio = aparece o texto em português.}
+        - {name: projetos, label: Nome da página Projetos, type: string, description: Vazio = aparece o texto em português.}
+        - {name: producoes, label: Nome da página Produções, type: string, description: Vazio = aparece o texto em português.}
+        - {name: noticias, label: Nome da página Notícias, type: string, description: Vazio = aparece o texto em português.}
+        - {name: contato, label: Nome da página Contato, type: string, description: Vazio = aparece o texto em português.}
+        - {name: busca, label: Nome da página Busca, type: string, description: Vazio = aparece o texto em português.}
+        - {name: acessibilidade, label: Nome da página Declaração de acessibilidade, type: string, description: Vazio = aparece o texto em português.}
+        - {name: erro, label: Nome da página Página não encontrada, type: string, description: Vazio = aparece o texto em português.}
+      - name: datas
+        label: Datas (nomes dos meses e formato)
+        type: object
+        fields:
+        - {name: formato, label: 'Formato da data (%d = dia, %m = mês, %Y = ano, %B = mês por extenso, %-d = dia sem zero)', type: string, description: Vazio = aparece o texto em português.}
+        - {name: meses_curtos, label: 'Meses abreviados (12, em ordem)', type: string, list: true, description: Vazio = aparece o texto em português.}
+        - {name: meses, label: 'Meses por extenso (12, em ordem)', type: string, list: true, description: Vazio = aparece o texto em português.}
+      - name: js
+        label: Avisos do site que mudam na tela (feitos por JavaScript)
+        type: object
+        description: Use {n} e {total} onde o número deve aparecer. Não apague as chaves.
+        fields:
+        - {name: video_padrao, label: Nome padrão do vídeo, type: string, description: Vazio = aparece o texto em português.}
+        - {name: busca_falha, label: 'Busca: erro ao carregar', type: string, description: Vazio = aparece o texto em português.}
+        - {name: busca_achados, label: 'Busca: resultados encontrados', type: string, description: Vazio = aparece o texto em português.}
+        - {name: busca_nenhum, label: 'Busca: nenhum resultado', type: string, description: Vazio = aparece o texto em português.}
+        - {name: email_copiado, label: E-mail copiado, type: string, description: Vazio = aparece o texto em português.}
+        - {name: email_falha, label: 'E-mail: não foi possível copiar', type: string, description: Vazio = aparece o texto em português.}
+        - {name: form_demo, label: Formulário demonstrativo, type: string, description: Vazio = aparece o texto em português.}
+        - {name: form_enviando, label: 'Formulário: enviando', type: string, description: Vazio = aparece o texto em português.}
+        - {name: form_enviado, label: 'Formulário: mensagem enviada', type: string, description: Vazio = aparece o texto em português.}
+        - {name: form_falha, label: 'Formulário: erro ao enviar', type: string, description: Vazio = aparece o texto em português.}
+        - {name: citacao_rotulo_ok, label: Botão depois de copiar a citação, type: string, description: Vazio = aparece o texto em português.}
+        - {name: citacao_aviso_ok, label: Aviso falado ao copiar a citação, type: string, description: Vazio = aparece o texto em português.}
+        - {name: citacao_falha, label: 'Citação: não foi possível copiar', type: string, description: Vazio = aparece o texto em português.}
+        - {name: slide_x_de_y, label: 'Carrossel: "Slide X de Y"', type: string, description: Vazio = aparece o texto em português.}
+    - name: en_inicio
+      label: English 2. Página inicial
+      type: file
+      path: _data/ingles/textos/inicio.yml
+      fields:
+      - {name: portal, label: 'Início: palavra pequena acima do nome', type: string, description: 'Aparece em letra pequena no bloco verde do topo da página inicial. Ex.: Portal. Vazio = aparece o texto em português.'}
+      - {name: nome, label: 'Início: nome grande do topo', type: string, description: Aparece em letras enormes no bloco verde do topo da página inicial. Vazio = aparece o texto em português.}
+      - {name: subtitulo, label: 'Início: frase em amarelo abaixo do nome', type: string, description: 'Aparece em amarelo, logo abaixo do nome grande, no topo da página inicial. Vazio = aparece o texto em português.'}
+      - {name: apresentacao, label: 'Início: texto de apresentação do topo', type: text, description: 'Aparece no bloco verde do topo da página inicial, abaixo da frase em amarelo. Vazio = aparece o texto em português.'}
+      - {name: avisos_titulo, label: 'Início: título da faixa de avisos e novidades', type: string, description: 'Aparece na faixa vinho que fica acima do carrossel e da lista de notícias, na página inicial. Vazio = aparece o texto em português.'}
+      - {name: destaques_titulo, label: 'Início: título da faixa de projetos', type: string, description: 'Aparece na faixa azul acima dos 3 cartões de projeto, na página inicial. Vazio = aparece o texto em português.'}
+      - {name: recentes_titulo, label: 'Início: título da faixa de produções', type: string, description: 'Aparece na faixa roxa acima da lista de produções, na página inicial. Vazio = aparece o texto em português.'}
+    - name: en_quem_faz
+      label: English 3. Faixa "Quem faz o TrAce"
+      type: file
+      path: _data/ingles/textos/quem_faz.yml
+      fields:
+      - {name: titulo, label: Título da faixa de fotos dos membros, type: string, description: 'Aparece na faixa verde com fotos redondas, na página inicial e em Quem somos. Vazio = aparece o texto em português.'}
+      - {name: botao, label: Texto do botão da faixa de fotos, type: string, description: É o botão da mesma faixa (na página inicial e em Quem somos) que leva à página Membros. Vazio = aparece o texto em português.}
+    - name: en_quem_somos
+      label: English 4. Quem somos
+      type: file
+      path: _data/ingles/textos/quem_somos.yml
+      fields:
+      - name: imagem
+        label: 'Quem somos: foto principal'
+        type: image
+        options:
+          media: imagens
+          path: imagens-novas/banners
+          extensions: [jpg, jpeg, png, webp]
+        description: Aparece ao lado do texto de apresentação, no topo da página Quem somos. Vazio = aparece o texto em português.
+      - {name: imagem_alt, label: 'Descrição da foto [para leitores de tela]', type: text, description: 'Não aparece na tela: é lida por leitores de tela. Vazio = aparece o texto em português.'}
+      - {name: texto, label: 'Quem somos: texto de apresentação do grupo', type: text, description: 'Aparece ao lado da foto principal, na página Quem somos. Deixe uma linha em branco entre um parágrafo e outro. Vazio = aparece o texto em português.'}
+      - {name: galeria_titulo, label: 'Quem somos: título da galeria de fotos', type: string, description: 'Aparece na faixa colorida acima da grade de fotos, na página Quem somos. Vazio = aparece o texto em português.'}
+      - {name: encontre_titulo, label: 'Quem somos: título do bloco final (Instagram e contato)', type: string, description: 'Aparece no bloco escuro do fim da página Quem somos, junto dos botões de Instagram e Contato. Vazio = aparece o texto em português.'}
+    - name: en_membros_textos
+      label: English 5. Membros (textos da página)
+      type: file
+      path: _data/ingles/textos/membros.yml
+      fields:
+      - {name: titulo, label: 'Membros: título da página', type: string, description: Aparece na faixa colorida do topo da página Membros. Vazio = aparece o texto em português.}
+      - {name: intro_1, label: 'Membros: texto de abertura, 1º parágrafo', type: text, description: 'Aparece em tamanho maior, logo abaixo da faixa do topo da página Membros. Vazio = aparece o texto em português.'}
+      - {name: intro_2, label: 'Membros: texto de abertura, 2º parágrafo (recado)', type: text, description: 'Aparece num recadinho colorido, abaixo do 1º parágrafo, na página Membros. Vazio = aparece o texto em português.'}
+      - {name: orientadora_titulo, label: 'Membros: título da seção da orientadora', type: string, description: Aparece na faixa colorida acima do cartão grande da orientadora. Vazio = aparece o texto em português.}
+      - {name: membros_titulo, label: 'Membros: título da seção dos membros', type: string, description: Aparece na faixa colorida acima dos cartões dos membros. Vazio = aparece o texto em português.}
+      - {name: consultores_titulo, label: 'Membros: título da seção dos consultores', type: string, description: Aparece na faixa colorida acima dos cartões dos consultores. Vazio = aparece o texto em português.}
+      - {name: egressos_titulo, label: 'Membros: título da seção dos egressos', type: string, description: Aparece na faixa colorida acima dos nomes dos egressos. Vazio = aparece o texto em português.}
+    - name: en_projetos_textos
+      label: English 6. Projetos (textos da página)
+      type: file
+      path: _data/ingles/textos/projetos.yml
+      fields:
+      - {name: titulo, label: 'Projetos: título da página', type: string, description: Aparece na faixa colorida do topo da página Projetos. Vazio = aparece o texto em português.}
+      - {name: apresentacao, label: 'Projetos: texto de apresentação', type: text, description: 'Aparece abaixo do título, na faixa do topo da página Projetos. Vazio = aparece o texto em português.'}
+      - {name: filhos_titulo, label: Título da seção dos projetos de um guarda-chuva, type: string, description: 'Aparece na faixa roxa da página de um projeto guarda-chuva, acima dos cartões dos projetos que fazem parte dele. Vazio = aparece o texto em português.'}
+    - name: en_producoes_textos
+      label: English 7. Produções (textos da página)
+      type: file
+      path: _data/ingles/textos/producoes.yml
+      fields:
+      - {name: titulo, label: 'Produções: título da página', type: string, description: Aparece na faixa colorida do topo da página Produções. Vazio = aparece o texto em português.}
+      - {name: apresentacao, label: 'Produções: texto de apresentação', type: text, description: 'Aparece abaixo do título, na faixa do topo da página Produções. Vazio = aparece o texto em português.'}
+    - name: en_noticias_textos
+      label: English 8. Notícias (textos da página)
+      type: file
+      path: _data/ingles/textos/noticias.yml
+      fields:
+      - {name: titulo, label: 'Notícias: título da página', type: string, description: Aparece na faixa colorida do topo da página Notícias. Vazio = aparece o texto em português.}
+      - {name: apresentacao, label: 'Notícias: texto de apresentação', type: text, description: 'Aparece abaixo do título, na faixa do topo da página Notícias. Vazio = aparece o texto em português.'}
+    - name: en_contato
+      label: English 9. Contato (textos da página)
+      type: file
+      path: _data/ingles/textos/contato.yml
+      fields:
+      - {name: titulo, label: 'Contato: título da página', type: string, description: Aparece na faixa colorida do topo da página Contato. Vazio = aparece o texto em português.}
+      - {name: canais_titulo, label: 'Contato: título do bloco da esquerda', type: string, description: 'Aparece na faixa laranja do bloco com Instagram, e-mail e endereço. Vazio = aparece o texto em português.'}
+      - {name: apresentacao, label: 'Contato: texto do bloco da esquerda', type: text, description: 'Aparece dentro do bloco da esquerda, acima dos botões de contato. Vazio = aparece o texto em português.'}
+      - {name: form_titulo, label: 'Contato: título do formulário', type: string, description: 'Aparece na faixa laranja do bloco do formulário, à direita. Vazio = aparece o texto em português.'}
+      - {name: form_ajuda, label: 'Contato: texto de ajuda embaixo do campo Mensagem', type: text, description: 'Aparece em letra pequena, logo abaixo da caixa de mensagem do formulário. Vazio = aparece o texto em português.'}
+    - name: en_erro
+      label: English 10. Página "não encontrada"
+      type: file
+      path: _data/ingles/textos/erro.yml
+      fields:
+      - {name: texto, label: Mensagem da página 'não encontrada', type: text, description: Aparece no meio da página que abre quando o endereço não existe. Vazio = aparece o texto em português.}
+      - {name: botao, label: Texto do botão da página 'não encontrada', type: string, description: É o botão que leva de volta ao início. Vazio = aparece o texto em português.}
+    - name: en_geral
+      label: English 11. Rodapé, contato e descrição
+      type: file
+      path: _data/ingles/geral.yml
+      fields:
+      - {name: descricao, label: Descrição do site (para buscadores), type: text, description: 'Não aparece na tela: é o texto que o Google mostra embaixo do nome do site nos resultados de busca. Vazio = aparece o texto em português.'}
+      - name: contato
+        label: Canais de contato
+        type: object
+        fields:
+        - {name: endereco, label: Endereço físico (opcional), type: string, description: Aparece como botão no bloco de canais da página Contato. Vazio = some. Vazio = aparece o texto em português.}
+        - {name: assuntos, label: Opções da lista 'Assunto' do formulário (uma por linha), type: string, list: true, description: Aparecem na lista 'Assunto' do formulário da página Contato e no título do e-mail que chega. Vazio = o campo some. Vazio = aparece o texto em português.}
+      - name: rodape
+        label: Rodapé
+        type: object
+        fields:
+        - {name: sobre, label: 'Rodapé: frase de apresentação', type: text, description: 'Aparece no rodapé escuro, no alto da primeira coluna. Vazio = aparece o texto em português.'}
+        - {name: complemento, label: 'Rodapé: segundo texto', type: text, description: 'Aparece no rodapé, abaixo da frase de apresentação. Vazio = aparece o texto em português.'}
+        - {name: assinatura, label: 'Rodapé: linha final (assinatura)', type: string, description: 'Aparece na última linha do rodapé, em letra pequena. Vazio = aparece o texto em português.'}
+        - {name: projetos_titulo, label: 'Rodapé: título da coluna de projetos', type: string, description: 'Aparece no rodapé, acima da lista de projetos. Vazio = aparece o texto em português.'}
+        - {name: acesso_titulo, label: 'Rodapé: título da coluna de acesso rápido', type: string, description: 'Aparece no rodapé, acima dos links Produções, Notícias, Equipe e Contato. Vazio = aparece o texto em português.'}
+        - {name: apoio_titulo, label: Título da faixa de apoio, type: string, description: 'Aparece acima dos logos de apoio, no rodapé e em Quem somos. A faixa só aparece se houver instituições cadastradas. Vazio = aparece o texto em português.'}
+    - name: en_acessibilidade
+      label: English 12. Declaração de acessibilidade
+      type: file
+      path: _data/ingles/acessibilidade.md
+      fields:
+      - {name: title, label: Título da página (em inglês), type: string, description: Vazio = aparece o título padrão em inglês.}
+      - {name: body, label: Texto da declaração (em inglês), type: rich-text, description: Vazio = aparece o texto em português.}
+    - name: en_dicionario
+      label: English 13. Etiquetas (temas, situação, tipos, categorias, funções, menu)
+      type: file
+      path: _data/dicionario.yml
+      description: Cada palavra que aparece como etiqueta no site, com a tradução. Palavras novas entram aqui sozinhas (pode levar 1 a 2 minutos) com o campo em inglês vazio.
+      fields:
+      - name: situacoes
+        label: Situação do projeto (e "Em breve" no ano)
+        type: object
+        list: true
+        fields:
+        - {name: pt, label: Em português, type: string, description: 'Não mude: é a palavra usada no site em português.'}
+        - {name: en, label: Em inglês, type: string, description: Vazio = aparece em português.}
+      - name: temas
+        label: Temas dos projetos
+        type: object
+        list: true
+        fields:
+        - {name: pt, label: Em português, type: string, description: 'Não mude: é a palavra usada no site em português.'}
+        - {name: en, label: Em inglês, type: string, description: Vazio = aparece em português.}
+      - name: tipos
+        label: Tipos de produção
+        type: object
+        list: true
+        fields:
+        - {name: pt, label: Em português, type: string, description: 'Não mude: é a palavra usada no site em português.'}
+        - {name: en, label: Em inglês, type: string, description: Vazio = aparece em português.}
+      - name: categorias
+        label: Categorias de notícia
+        type: object
+        list: true
+        fields:
+        - {name: pt, label: Em português, type: string, description: 'Não mude: é a palavra usada no site em português.'}
+        - {name: en, label: Em inglês, type: string, description: Vazio = aparece em português.}
+      - name: funcoes
+        label: Funções das pessoas (etiqueta do cartão)
+        type: object
+        list: true
+        fields:
+        - {name: pt, label: Em português, type: string, description: 'Não mude: é a palavra usada no site em português.'}
+        - {name: en, label: Em inglês, type: string, description: Vazio = aparece em português.}
+      - name: menu
+        label: Itens do menu
+        type: object
+        list: true
+        fields:
+        - {name: pt, label: Em português, type: string, description: 'Não mude: é a palavra usada no site em português.'}
+        - {name: en, label: Em inglês, type: string, description: Vazio = aparece em português.}
