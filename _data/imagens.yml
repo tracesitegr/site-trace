@@ -31,14 +31,14 @@ noticias/exemplo-aviso:
   ws:
   - 780
   - 1560
-projetos/capas/exemplo-capa: &id004
+projetos/projeto-exemplo/capa/exemplo-capa: &id004
   h: 591
   w: 1440
   ws:
   - 720
   - 1440
-projetos/equipe/exemplo-pessoa: *id001
-projetos/galerias/exemplo-galeria: *id004
+projetos/projeto-exemplo/equipe/exemplo-pessoa: *id001
+projetos/projeto-exemplo/galeria/exemplo-galeria: *id004
 site/trace-logo:
   h: 183
   w: 460

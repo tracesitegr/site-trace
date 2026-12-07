@@ -112,7 +112,7 @@ Os textos de cada página estão em `_data/textos/` (um arquivo por página). R�
 
 1. No painel, abra a aba **Imagens** (menu à esquerda) e envie a foto original (JPG ou PNG) para a pasta certa:
    - `membros`: fotos de membros, consultores e orientação;
-   - `projetos/capas`, `projetos/galerias` e `projetos/equipe` (equipe: quem contribuiu com o projeto, mesmo sem ser do TrAce);
+   - `projetos`: uma pasta para cada projeto (ex.: `projetos/o-principe-lindworm`), com `capa`, `galeria` e `equipe` dentro (equipe: quem contribuiu com o projeto, mesmo sem ser do TrAce);
    - `noticias`: carrossel da inicial e páginas de notícias;
    - `grupo`: Quem somos, galeria do grupo e logos de apoio.
    Dá para criar subpastas (ícone de pasta com "+"): elas entram no nome da imagem.
@@ -250,7 +250,7 @@ Se aparecer erro, copie a mensagem inteira e envie para quem está ajudando.
 | `assets/docs/` | PDFs |
 | `assets/css/main.css` | Aparência |
 | `assets/js/main.js` | Painel de acessibilidade, filtros, galeria, busca |
-| `imagens/` | Originais enviadas pelo painel: `membros/`, `projetos/` (capas, galerias, equipe), `noticias/` e `grupo/` (não vão para o site) |
+| `imagens/` | Originais enviadas pelo painel: `membros/`, `projetos/` (uma pasta por projeto: capa, galeria, equipe), `noticias/` e `grupo/` (não vão para o site) |
 | `ferramentas/` | Scripts do processo automático |
 | `.github/` | O processo automático (imagens e inglês) |
 | `.pages.yml` | Configuração do painel |

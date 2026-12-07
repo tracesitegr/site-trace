@@ -8,10 +8,10 @@ temas:
 - site
 cartao:
   resumo: '---'
-  imagem: /imagens/projetos/capas/exemplo-capa.webp
+  imagem: /imagens/projetos/projeto-exemplo/capa/exemplo-capa.webp
 topo:
   subtitulo: '---'
-  capa: /imagens/projetos/capas/exemplo-capa.webp
+  capa: /imagens/projetos/projeto-exemplo/capa/exemplo-capa.webp
   capa_alt: '---'
 ficha:
   coordenacao: ''
@@ -24,10 +24,10 @@ ficha:
   aplicacao: ''
   outras: '---'
 galeria:
-- imagem: /imagens/projetos/galerias/exemplo-galeria.webp
+- imagem: /imagens/projetos/projeto-exemplo/galeria/exemplo-galeria.webp
   alt: '---'
   legenda: '---'
-- imagem: /imagens/projetos/galerias/exemplo-galeria.webp
+- imagem: /imagens/projetos/projeto-exemplo/galeria/exemplo-galeria.webp
   alt: '---'
   legenda: '---'
 midia:
@@ -36,7 +36,7 @@ midia:
 equipe:
 - nome: Membro exemplo
   funcao: '---'
-  foto: /imagens/projetos/equipe/exemplo-pessoa.webp
+  foto: /imagens/projetos/projeto-exemplo/equipe/exemplo-pessoa.webp
   alt: '---'
 ---
 \-\-\-
