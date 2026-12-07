@@ -41,7 +41,7 @@ content:
         path: _data/carrossel.yml
         list: true
         fields:
-          - { name: imagem, label: "Imagem do slide", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Aparece grande no carrossel da faixa 'Avisos e novidades', na página inicial. Use a mesma proporção em todos os slides." }
+          - { name: imagem, label: "Imagem do slide", type: string, description: "Aparece grande no carrossel da faixa 'Avisos e novidades', na página inicial. Use a mesma proporção em todos os slides. Foto nova: envie o arquivo na aba Imagens do painel (pasta banners) e escreva aqui /imagens-novas/banners/nome-do-arquivo.jpg. O site prepara a imagem sozinho." }
           - { name: alt, label: "Descrição da imagem [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela. Descreva o que aparece, incluindo os textos da imagem. Não deixe vazio." }
           - name: en
             label: English (versão em inglês)
@@ -50,11 +50,7 @@ content:
             fields:
             - name: imagem
               label: Imagem em inglês (opcional; vazio = a mesma)
-              type: image
-              options:
-                media: imagens
-                path: imagens-novas/banners
-                extensions: [jpg, jpeg, png, webp]
+              type: string
               description: Vazio = aparece o texto em português.
             - {name: alt, label: 'Descrição da imagem [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
       - name: quem_faz
@@ -75,7 +71,7 @@ content:
         type: file
         path: _data/textos/quem_somos.yml
         fields:
-          - { name: imagem, label: "Quem somos: foto principal", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Aparece ao lado do texto de apresentação, no topo da página Quem somos." }
+          - { name: imagem, label: "Quem somos: foto principal", type: string, description: "Aparece ao lado do texto de apresentação, no topo da página Quem somos. Foto nova: envie o arquivo na aba Imagens do painel (pasta banners) e escreva aqui /imagens-novas/banners/nome-do-arquivo.jpg. O site prepara a imagem sozinho." }
           - { name: imagem_alt, label: "Descrição da foto [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
           - { name: texto, label: "Quem somos: texto de apresentação do grupo", type: text, description: "Aparece ao lado da foto principal, na página Quem somos. Deixe uma linha em branco entre um parágrafo e outro." }
           - { name: galeria_titulo, label: "Quem somos: título da galeria de fotos", type: string, description: "Aparece na faixa colorida acima da grade de fotos, na página Quem somos." }
@@ -86,7 +82,7 @@ content:
         path: _data/galeria_grupo.yml
         list: true
         fields:
-          - { name: imagem, label: "Foto da galeria", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece como miniatura quadrada na galeria da página Quem somos e, ao clicar, ampliada." }
+          - { name: imagem, label: "Foto da galeria", type: string, description: "Aparece como miniatura quadrada na galeria da página Quem somos e, ao clicar, ampliada. Foto nova: envie o arquivo na aba Imagens do painel (pasta projetos) e escreva aqui /imagens-novas/projetos/nome-do-arquivo.jpg. O site prepara a imagem sozinho." }
           - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
           - { name: legenda, label: "Legenda", type: string, description: "Aparece ao passar o mouse sobre a miniatura e embaixo da foto ampliada." }
           - name: en
@@ -96,11 +92,7 @@ content:
             fields:
             - name: imagem
               label: Foto em inglês (opcional)
-              type: image
-              options:
-                media: imagens
-                path: imagens-novas/projetos
-                extensions: [jpg, jpeg, png, webp]
+              type: string
               description: Vazio = aparece o texto em português.
             - {name: alt, label: 'Descrição da foto [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
             - {name: legenda, label: Legenda (em inglês), type: string, description: Vazio = aparece o texto em português.}
@@ -127,7 +119,7 @@ content:
           - { name: funcao, label: "Função (etiqueta no cartão)", type: select, options: { values: [Coordenadora do Grupo, Membro, Ouvinte, Consultor, Consultora, Consultor AD, Consultora em AD] }, description: "Aparece como etiqueta colorida no cartão da pessoa, na página Membros." }
           - { name: areas, label: "Áreas de atuação", type: string, description: "Aparece no cartão da pessoa, na página Membros." }
           - { name: bio, label: "Apresentação curta (opcional)", type: text, description: "Aparece só no cartão grande da orientadora, na página Membros." }
-          - { name: foto, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] }, description: "Aparece no cartão da pessoa (e nas fotos redondas da faixa 'Quem faz o TrAce'). Foto vertical (4 por 5) funciona melhor." }
+          - { name: foto, label: "Foto", type: string, description: "Aparece no cartão da pessoa (e nas fotos redondas da faixa 'Quem faz o TrAce'). Foto vertical (4 por 5) funciona melhor. Foto nova: envie o arquivo na aba Imagens do painel (pasta membros) e escreva aqui /imagens-novas/membros/nome-do-arquivo.jpg. O site prepara a imagem sozinho." }
           - { name: email, label: "E-mail", type: string, description: "Vira o botão de e-mail do cartão. Vazio = o botão some." }
           - { name: lattes, label: "Endereço do Currículo Lattes", type: string, description: "Vira o botão Lattes do cartão. Vazio = o botão some." }
           - { name: linkedin, label: "Endereço do LinkedIn", type: string, description: "Vira o botão LinkedIn do cartão. Vazio = o botão some." }
@@ -178,14 +170,14 @@ content:
             type: object
             fields:
               - { name: resumo, label: "Resumo curto (só nos cartões)", type: text, description: "Aparece só nos cartões do projeto (lista de Projetos, página inicial e busca). Escreva 2 ou 3 linhas; o texto completo vai em 'Sobre o projeto'." }
-              - { name: imagem, label: "Imagem do cartão", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece só no cartão do projeto (lista de Projetos, página inicial e guarda-chuva). Envie a foto original; o site prepara os tamanhos." }
+              - { name: imagem, label: "Imagem do cartão", type: string, description: "Aparece só no cartão do projeto (lista de Projetos, página inicial e guarda-chuva). Envie a foto original; o site prepara os tamanhos. Foto nova: envie o arquivo na aba Imagens do painel (pasta projetos) e escreva aqui /imagens-novas/projetos/nome-do-arquivo.jpg. O site prepara a imagem sozinho." }
           - name: topo
             label: "Topo da página do projeto"
             description: "Frase e banner que aparecem na faixa do topo da página."
             type: object
             fields:
               - { name: subtitulo, label: "Frase de apoio (abaixo do nome)", type: string, description: "Aparece em amarelo, abaixo do nome, na faixa do topo da página do projeto." }
-              - { name: capa, label: "Imagem do topo da página do projeto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece como banner largo (cortado em formato panorâmico) no alto da página do projeto, abaixo da faixa colorida." }
+              - { name: capa, label: "Imagem do topo da página do projeto", type: string, description: "Aparece como banner largo (cortado em formato panorâmico) no alto da página do projeto, abaixo da faixa colorida. Foto nova: envie o arquivo na aba Imagens do painel (pasta projetos) e escreva aqui /imagens-novas/projetos/nome-do-arquivo.jpg. O site prepara a imagem sozinho." }
               - { name: capa_alt, label: "Descrição da imagem do topo [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
           - { name: body, label: "Texto da seção 'Sobre o projeto'", type: rich-text, description: "Aparece na página do projeto, abaixo do banner, na caixa à esquerda da ficha." }
           - name: ficha
@@ -208,7 +200,7 @@ content:
             type: object
             list: true
             fields:
-              - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
+              - { name: imagem, label: "Foto", type: string }
               - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text }
               - { name: legenda, label: "Legenda", type: string }
               - { name: rotulo_padrao, label: "Nome padrão das galerias (leitores de tela)", type: string }
@@ -227,7 +219,7 @@ content:
             fields:
               - { name: nome, label: "Nome da pessoa", type: string, description: "Aparece no cartão da equipe. Escreva igual ao nome em Membros, para o projeto aparecer no perfil dela." }
               - { name: funcao, label: "Função no projeto (etiqueta)", type: string, description: "Aparece como etiqueta colorida embaixo do nome, na seção Equipe. Palavra ou duas, por exemplo: Coordenação, Tradução, Audiodescrição. Vazio = a etiqueta some." }
-              - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] } }
+              - { name: foto, label: "Foto da pessoa", type: string }
               - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text }
           - { name: par, label: "Avançado: versão LLA, de qual projeto? (só se esta página for a versão LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Nos outros projetos, deixe vazio." }
           - { name: guarda_chuva, label: "Avançado: faz parte de qual projeto guarda-chuva? (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Ex.: um livro que faz parte do Projeto Era Uma Vez. A página do guarda-chuva mostra os livros dele. Nas versões LLA, deixe vazio." }
@@ -245,11 +237,7 @@ content:
               - {name: resumo, label: Resumo do cartão (em inglês), type: text, description: Vazio = aparece o texto em português.}
               - name: imagem
                 label: Imagem do cartão em inglês (opcional; vazio = a mesma da versão em português)
-                type: image
-                options:
-                  media: imagens
-                  path: imagens-novas/projetos
-                  extensions: [jpg, jpeg, png, webp]
+                type: string
                 description: Vazio = aparece o texto em português.
             - name: topo
               label: Topo da página
@@ -258,11 +246,7 @@ content:
               - {name: subtitulo, label: Subtítulo (em inglês), type: string, description: Vazio = aparece o texto em português.}
               - name: capa
                 label: Imagem do topo em inglês (opcional; vazio = a mesma da versão em português)
-                type: image
-                options:
-                  media: imagens
-                  path: imagens-novas/projetos
-                  extensions: [jpg, jpeg, png, webp]
+                type: string
                 description: Vazio = aparece o texto em português.
               - {name: capa_alt, label: 'Descrição da imagem do topo [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
             - name: ficha
@@ -287,11 +271,7 @@ content:
               fields:
               - name: imagem
                 label: Foto em inglês (opcional)
-                type: image
-                options:
-                  media: imagens
-                  path: imagens-novas/projetos
-                  extensions: [jpg, jpeg, png, webp]
+                type: string
                 description: Vazio = aparece o texto em português.
               - {name: alt, label: 'Descrição da foto [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
               - {name: legenda, label: Legenda (em inglês), type: string, description: Vazio = aparece o texto em português.}
@@ -385,7 +365,7 @@ content:
           - { name: title, label: "Título da notícia", type: string, required: true, description: "Aparece na lista de notícias, na página inicial e no topo da página da notícia." }
           - { name: date, label: "Data da notícia", type: date, description: "Aparece em cada linha da lista e define a ordem (a mais recente primeiro) e os filtros de ano e mês." }
           - { name: categoria, label: "Categoria", type: select, options: { values: [Aviso, Evento, Publicação] }, description: "Aparece em cada linha da lista e vira filtro na página Notícias." }
-          - { name: imagem, label: "Imagem da notícia (opcional)", type: image, options: { media: imagens, path: imagens-novas/noticias, extensions: [jpg, jpeg, png, webp] }, description: "Aparece só na página da notícia, não na lista." }
+          - { name: imagem, label: "Imagem da notícia (opcional)", type: string, description: "Aparece só na página da notícia, não na lista. Foto nova: envie o arquivo na aba Imagens do painel (pasta noticias) e escreva aqui /imagens-novas/noticias/nome-do-arquivo.jpg. O site prepara a imagem sozinho." }
           - { name: imagem_alt, label: "Descrição da imagem [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
           - { name: resumo, label: "Resumo curto (aparece na lista)", type: text, description: "Aparece embaixo do título, na lista de notícias e na página inicial." }
           - { name: body, label: "Texto da notícia", type: rich-text, description: "Aparece na página da notícia." }
@@ -398,11 +378,7 @@ content:
             - {name: resumo, label: Resumo curto (em inglês), type: text, description: Vazio = aparece o texto em português.}
             - name: imagem
               label: Imagem da notícia (opcional)
-              type: image
-              options:
-                media: imagens
-                path: imagens-novas/noticias
-                extensions: [jpg, jpeg, png, webp]
+              type: string
               description: Aparece só na página da notícia, não na lista. Vazio = aparece o texto em português.
             - {name: imagem_alt, label: 'Descrição da imagem [para leitores de tela] (em inglês)', type: text, description: Vazio = aparece o texto em português.}
             - {name: texto, label: Texto da notícia (em inglês), type: text, description: Aceita Markdown. Vazio = aparece o texto em português.}
@@ -733,7 +709,7 @@ content:
         list: true
         fields:
           - { name: nome, label: "Nome da instituição", type: string, description: "Não aparece na tela: é o texto lido por leitores de tela para o logo." }
-          - { name: imagem, label: "Logo da instituição", type: image, options: { media: imagens, path: imagens-novas/apoio, extensions: [jpg, jpeg, png, webp] }, description: "Aparece na faixa de apoio do rodapé e de Quem somos, sobre uma caixinha branca." }
+          - { name: imagem, label: "Logo da instituição", type: string, description: "Aparece na faixa de apoio do rodapé e de Quem somos, sobre uma caixinha branca. Foto nova: envie o arquivo na aba Imagens do painel (pasta apoio) e escreva aqui /imagens-novas/apoio/nome-do-arquivo.jpg. O site prepara a imagem sozinho." }
           - { name: url, label: "Site da instituição (endereço)", type: string, description: "O logo vira um link para este endereço." }
       - name: menu
         label: "Menu do site (nomes dos itens)"
@@ -1057,11 +1033,7 @@ content:
       fields:
       - name: imagem
         label: 'Quem somos: foto principal'
-        type: image
-        options:
-          media: imagens
-          path: imagens-novas/banners
-          extensions: [jpg, jpeg, png, webp]
+        type: string
         description: Aparece ao lado do texto de apresentação, no topo da página Quem somos. Vazio = aparece o texto em português.
       - {name: imagem_alt, label: 'Descrição da foto [para leitores de tela]', type: text, description: 'Não aparece na tela: é lida por leitores de tela. Vazio = aparece o texto em português.'}
       - {name: texto, label: 'Quem somos: texto de apresentação do grupo', type: text, description: 'Aparece ao lado da foto principal, na página Quem somos. Deixe uma linha em branco entre um parágrafo e outro. Vazio = aparece o texto em português.'}
